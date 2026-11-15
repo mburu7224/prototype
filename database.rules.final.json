@@ -1,0 +1,544 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "administrators": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid && data.child('active').val() === true",
+        ".write": false
+      }
+    },
+    "countries": {
+      "$countryId": {
+        ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || (root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3')) || (root.child('administrators').child(auth.uid).child('role').val() === 'overseer_area_viewer' && root.child('administrators').child(auth.uid).child('position').val() === 'overseer_area_viewer') || root.child('administrators').child(auth.uid).child('countryId').val() === $countryId)",
+        ".write": false
+      }
+    },
+    "system": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "locations": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "members": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "phoneIndex": {
+      ".read": false,
+      ".write": false
+    },
+    "attendanceSessions": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "guestRecords": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "membershipReviews": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "visitRecords": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "notifications": {
+      "$uid": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $uid && root.child('administrators').child(auth.uid).child('active').val() === true",
+        ".write": false
+      }
+    },
+    "auditLogs": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+      ".write": false
+    },
+    "leadership": {
+      "oversight": {
+        "appointments": {
+          ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || (root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3')) || (root.child('administrators').child(auth.uid).child('role').val() === 'overseer_area_viewer' && root.child('administrators').child(auth.uid).child('position').val() === 'overseer_area_viewer'))",
+          ".write": false,
+          "$positionId": {
+            ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true && !data.exists() && newData.exists() && ($positionId === 'permanent_overseer_1' || $positionId === 'permanent_overseer_2' || $positionId === 'permanent_overseer_3' || $positionId === 'overseer_area_viewer')",
+            ".validate": "newData.hasChildren(['appointmentId', 'role', 'position', 'fullName', 'phone', 'email', 'appointmentDate', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt']) && newData.child('appointmentId').val() === $positionId && ((($positionId === 'permanent_overseer_1' || $positionId === 'permanent_overseer_2' || $positionId === 'permanent_overseer_3') && newData.child('role').val() === 'permanent_overseer' && newData.child('position').val() === $positionId) || ($positionId === 'overseer_area_viewer' && newData.child('role').val() === 'overseer_area_viewer' && newData.child('position').val() === 'overseer_area_viewer')) && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('appointmentDate').isString() && newData.child('appointmentDate').val().length === 10 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+            "appointmentId": {
+              ".validate": "newData.isString()"
+            },
+            "role": {
+              ".validate": "newData.isString()"
+            },
+            "position": {
+              ".validate": "newData.isString()"
+            },
+            "fullName": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "email": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+            },
+            "appointmentDate": {
+              ".validate": "newData.isString() && newData.val().length === 10"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "accountSetupStatus": {
+              ".validate": "newData.val() === 'pending_manual_setup'"
+            },
+            "appointedByUid": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "national": {
+        "appointments": {
+          ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || (root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3')))",
+          ".write": false,
+          "$positionId": {
+            ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3') && !data.exists() && newData.exists() && ($positionId === 'president' || $positionId === 'vice_president' || $positionId === 'national_viewer_1' || $positionId === 'national_viewer_2' || $positionId === 'national_viewer_3') && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('metadata').child('action').val() === 'appoint_national_role' && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('metadata').child('targetPosition').val() === $positionId && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('metadata').child('targetRole').val() === newData.child('role').val() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('metadata').child('fullName').val() === newData.child('fullName').val() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('metadata').child('email').val() === newData.child('email').val() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_1').exists() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_2').exists() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_3').exists() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_1').child('approverUid').val() !== root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_2').child('approverUid').val() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_1').child('approverUid').val() !== root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_3').child('approverUid').val() && root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_2').child('approverUid').val() !== root.child('approvalRequests').child(newData.child('approvalRequestId').val()).child('approvals').child('permanent_overseer_3').child('approverUid').val()",
+            ".validate": "newData.hasChildren(['appointmentId', 'role', 'position', 'fullName', 'phone', 'email', 'appointmentDate', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt', 'approvalRequestId']) && newData.child('appointmentId').val() === $positionId && ((($positionId === 'president') && newData.child('role').val() === 'president' && newData.child('position').val() === 'president') || (($positionId === 'vice_president') && newData.child('role').val() === 'vice_president' && newData.child('position').val() === 'vice_president') || (($positionId === 'national_viewer_1' || $positionId === 'national_viewer_2' || $positionId === 'national_viewer_3') && newData.child('role').val() === 'national_viewer' && newData.child('position').val() === $positionId)) && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('appointmentDate').isString() && newData.child('appointmentDate').val().length === 10 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('approvalRequestId').isString() && newData.child('createdAt').isNumber()",
+            "appointmentId": {
+              ".validate": "newData.isString()"
+            },
+            "role": {
+              ".validate": "newData.isString()"
+            },
+            "position": {
+              ".validate": "newData.isString()"
+            },
+            "fullName": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "email": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+            },
+            "appointmentDate": {
+              ".validate": "newData.isString() && newData.val().length === 10"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "accountSetupStatus": {
+              ".validate": "newData.val() === 'pending_manual_setup'"
+            },
+            "appointedByUid": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "approvalRequestId": {
+              ".validate": "newData.isString() && newData.val().length > 0"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "approvalRequests": {
+      ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || (root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3')))",
+      ".write": false,
+      "$requestId": {
+        ".write": false,
+        "metadata": {
+          ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'permanent_overseer_3') && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['action', 'targetPosition', 'targetRole', 'fullName', 'email', 'requestedByUid', 'createdAt']) && newData.child('action').val() === 'appoint_national_role' && ((newData.child('targetPosition').val() === 'president' && newData.child('targetRole').val() === 'president') || (newData.child('targetPosition').val() === 'vice_president' && newData.child('targetRole').val() === 'vice_president') || ((newData.child('targetPosition').val() === 'national_viewer_1' || newData.child('targetPosition').val() === 'national_viewer_2' || newData.child('targetPosition').val() === 'national_viewer_3') && newData.child('targetRole').val() === 'national_viewer')) && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('requestedByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+          "action": {
+            ".validate": "newData.val() === 'appoint_national_role'"
+          },
+          "targetPosition": {
+            ".validate": "newData.isString()"
+          },
+          "targetRole": {
+            ".validate": "newData.isString()"
+          },
+          "fullName": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "email": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+          },
+          "requestedByUid": {
+            ".validate": "newData.isString()"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "approvals": {
+          "$positionId": {
+            ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'permanent_overseer' && root.child('administrators').child(auth.uid).child('active').val() === true && root.child('administrators').child(auth.uid).child('position').val() === $positionId && ($positionId === 'permanent_overseer_1' || $positionId === 'permanent_overseer_2' || $positionId === 'permanent_overseer_3') && root.child('approvalRequests').child($requestId).child('metadata').child('action').val() === 'appoint_national_role' && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['approverUid', 'position', 'createdAt']) && newData.child('approverUid').val() === auth.uid && newData.child('position').val() === $positionId && newData.child('createdAt').isNumber()",
+            "approverUid": {
+              ".validate": "newData.isString()"
+            },
+            "position": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "governorAreas": {
+      ".indexOn": [
+        "countryId",
+        "createdAt"
+      ],
+      "$areaId": {
+        ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || (root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && (root.child('administrators').child(auth.uid).child('role').val() === 'governor' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_governor' || root.child('administrators').child(auth.uid).child('role').val() === 'chairman' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_chairman')))",
+        ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president') && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['areaId', 'countryId', 'name', 'active', 'createdByUid', 'createdAt']) && newData.child('areaId').val() === $areaId && root.child('countries').child(newData.child('countryId').val()).exists() && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 120 && newData.child('active').isBoolean() && newData.child('createdByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+        "areaId": {
+          ".validate": "newData.isString()"
+        },
+        "countryId": {
+          ".validate": "newData.isString() && newData.val().length > 0"
+        },
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+        },
+        "active": {
+          ".validate": "newData.isBoolean()"
+        },
+        "createdByUid": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "congregations": {
+      "$areaId": {
+        ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId)",
+        "$congregationId": {
+          ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'governor' && root.child('administrators').child(auth.uid).child('active').val() === true && root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && !data.exists() && newData.exists() && root.child('governorAreas').child($areaId).child('active').val() === true",
+          ".validate": "newData.hasChildren(['congregationId', 'countryId', 'governorAreaId', 'name', 'active', 'createdByUid', 'createdAt']) && newData.child('congregationId').val() === $congregationId && newData.child('governorAreaId').val() === $areaId && newData.child('countryId').val() === root.child('governorAreas').child($areaId).child('countryId').val() && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 120 && newData.child('active').isBoolean() && newData.child('createdByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+          "congregationId": {
+            ".validate": "newData.isString()"
+          },
+          "countryId": {
+            ".validate": "newData.isString()"
+          },
+          "governorAreaId": {
+            ".validate": "newData.isString()"
+          },
+          "name": {
+            ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+          },
+          "active": {
+            ".validate": "newData.isBoolean()"
+          },
+          "createdByUid": {
+            ".validate": "newData.isString()"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
+    },
+    "leadershipAssignments": {
+      "governorAreas": {
+        "$areaId": {
+          ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId)",
+          "$positionId": {
+            ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (($positionId === 'governor' && root.child('administrators').child(auth.uid).child('role').val() === 'president') || ($positionId === 'vice_governor' && root.child('administrators').child(auth.uid).child('role').val() === 'governor' && root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId)) && root.child('governorAreas').child($areaId).child('active').val() === true && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['role', 'position', 'fullName', 'phone', 'email', 'countryId', 'governorAreaId', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt']) && (($positionId === 'governor' && newData.child('role').val() === 'governor' && newData.child('position').val() === 'governor') || ($positionId === 'vice_governor' && newData.child('role').val() === 'vice_governor' && newData.child('position').val() === 'vice_governor')) && newData.child('countryId').val() === root.child('governorAreas').child($areaId).child('countryId').val() && newData.child('governorAreaId').val() === $areaId && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+            "role": {
+              ".validate": "newData.isString()"
+            },
+            "position": {
+              ".validate": "newData.isString()"
+            },
+            "fullName": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "phone": {
+              ".validate": "newData.isString() && newData.val().length <= 32"
+            },
+            "email": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+            },
+            "countryId": {
+              ".validate": "newData.isString()"
+            },
+            "governorAreaId": {
+              ".validate": "newData.isString()"
+            },
+            "active": {
+              ".validate": "newData.isBoolean()"
+            },
+            "accountSetupStatus": {
+              ".validate": "newData.val() === 'pending_manual_setup'"
+            },
+            "appointedByUid": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      },
+      "congregations": {
+        "$areaId": {
+          "$congregationId": {
+            ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId)",
+            "$positionId": {
+              ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('role').val() === 'governor' && root.child('administrators').child(auth.uid).child('active').val() === true && root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && root.child('congregations').child($areaId).child($congregationId).child('active').val() === true && (($positionId === 'chairman') || ($positionId === 'vice_chairman')) && !data.exists() && newData.exists()",
+              ".validate": "newData.hasChildren(['role', 'position', 'fullName', 'phone', 'email', 'countryId', 'governorAreaId', 'congregationId', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt']) && (($positionId === 'chairman' && newData.child('role').val() === 'chairman' && newData.child('position').val() === 'chairman') || ($positionId === 'vice_chairman' && newData.child('role').val() === 'vice_chairman' && newData.child('position').val() === 'vice_chairman')) && newData.child('countryId').val() === root.child('governorAreas').child($areaId).child('countryId').val() && newData.child('governorAreaId').val() === $areaId && newData.child('congregationId').val() === $congregationId && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+              "role": {
+                ".validate": "newData.isString()"
+              },
+              "position": {
+                ".validate": "newData.isString()"
+              },
+              "fullName": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+              },
+              "phone": {
+                ".validate": "newData.isString() && newData.val().length <= 32"
+              },
+              "email": {
+                ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+              },
+              "countryId": {
+                ".validate": "newData.isString()"
+              },
+              "governorAreaId": {
+                ".validate": "newData.isString()"
+              },
+              "congregationId": {
+                ".validate": "newData.isString()"
+              },
+              "active": {
+                ".validate": "newData.isBoolean()"
+              },
+              "accountSetupStatus": {
+                ".validate": "newData.val() === 'pending_manual_setup'"
+              },
+              "appointedByUid": {
+                ".validate": "newData.isString()"
+              },
+              "createdAt": {
+                ".validate": "newData.isNumber()"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          }
+        }
+      }
+    },
+    "youthMembers": {
+      "$areaId": {
+        "$congregationId": {
+          ".indexOn": [
+            "memberId",
+            "createdAt"
+          ],
+          ".read": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'founder' || root.child('administrators').child(auth.uid).child('role').val() === 'president' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_president' || (root.child('administrators').child(auth.uid).child('role').val() === 'national_viewer' && (root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_1' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_2' || root.child('administrators').child(auth.uid).child('position').val() === 'national_viewer_3')) || (root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && (root.child('administrators').child(auth.uid).child('role').val() === 'governor' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_governor')) || (root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && root.child('administrators').child(auth.uid).child('congregationId').val() === $congregationId && (root.child('administrators').child(auth.uid).child('role').val() === 'chairman' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_chairman')))",
+          "$memberSlot": {
+            ".write": "auth != null && auth.token.email_verified === true && root.child('administrators').child(auth.uid).child('active').val() === true && (root.child('administrators').child(auth.uid).child('role').val() === 'chairman' || root.child('administrators').child(auth.uid).child('role').val() === 'vice_chairman') && root.child('administrators').child(auth.uid).child('governorAreaId').val() === $areaId && root.child('administrators').child(auth.uid).child('congregationId').val() === $congregationId && root.child('congregations').child($areaId).child($congregationId).child('active').val() === true && $memberSlot.matches(/^(00[1-9]|0[1-9][0-9]|1[0-4][0-9]|150)$/) && !data.exists() && newData.exists()",
+            ".validate": "newData.hasChildren(['memberId', 'countryId', 'governorAreaId', 'congregationId', 'fullName', 'registeredByUid', 'createdAt']) && newData.child('memberId').val() === $memberSlot && newData.child('countryId').val() === root.child('governorAreas').child($areaId).child('countryId').val() && newData.child('governorAreaId').val() === $areaId && newData.child('congregationId').val() === $congregationId && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('registeredByUid').val() === auth.uid && newData.child('createdAt').isNumber()",
+            "memberId": {
+              ".validate": "newData.isString()"
+            },
+            "countryId": {
+              ".validate": "newData.isString()"
+            },
+            "governorAreaId": {
+              ".validate": "newData.isString()"
+            },
+            "congregationId": {
+              ".validate": "newData.isString()"
+            },
+            "fullName": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+            },
+            "registeredByUid": {
+              ".validate": "newData.isString()"
+            },
+            "createdAt": {
+              ".validate": "newData.isNumber()"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "founderTesting": {
+      "$founderUid": {
+        ".read": "auth != null && auth.token.email_verified === true && auth.uid === $founderUid && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+        ".write": "auth != null && auth.token.email_verified === true && auth.uid === $founderUid && root.child('administrators').child(auth.uid).child('role').val() === 'founder' && root.child('administrators').child(auth.uid).child('active').val() === true",
+        ".validate": "newData.hasChildren(['session'])",
+        "session": {
+          ".validate": "newData.hasChildren(['active', 'targetDashboard', 'startedByUid', 'startedAt']) && newData.child('active').val() === true && (newData.child('targetDashboard').val() === 'founder.html' || newData.child('targetDashboard').val() === 'president.html' || newData.child('targetDashboard').val() === 'governor.html' || newData.child('targetDashboard').val() === 'chairman.html') && newData.child('startedByUid').val() === auth.uid && newData.child('startedAt').isNumber()",
+          "active": {
+            ".validate": "newData.val() === true"
+          },
+          "targetDashboard": {
+            ".validate": "newData.isString()"
+          },
+          "startedByUid": {
+            ".validate": "newData.isString()"
+          },
+          "startedAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "data": {
+          ".validate": "newData.hasChildren(['leadership'])",
+          "leadership": {
+            ".validate": "newData.child('oversight').exists() || newData.child('national').exists()",
+            "oversight": {
+              "appointments": {
+                "$positionId": {
+                  ".validate": "($positionId === 'permanent_overseer_2' || $positionId === 'permanent_overseer_3' || $positionId === 'overseer_viewer') && newData.hasChildren(['appointmentId', 'role', 'position', 'fullName', 'phone', 'email', 'appointmentDate', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt', 'testOnly']) && newData.child('appointmentId').val() === $positionId && ((($positionId === 'permanent_overseer_2' || $positionId === 'permanent_overseer_3') && newData.child('role').val() === 'permanent_overseer') || ($positionId === 'overseer_viewer' && newData.child('role').val() === 'overseer_viewer')) && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('appointmentDate').isString() && newData.child('appointmentDate').val().length === 10 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('createdAt').isNumber() && newData.child('testOnly').val() === true",
+                  "appointmentId": {
+                    ".validate": "newData.isString()"
+                  },
+                  "role": {
+                    ".validate": "newData.isString()"
+                  },
+                  "position": {
+                    ".validate": "newData.isString()"
+                  },
+                  "fullName": {
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+                  },
+                  "phone": {
+                    ".validate": "newData.isString() && newData.val().length <= 32"
+                  },
+                  "email": {
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+                  },
+                  "appointmentDate": {
+                    ".validate": "newData.isString() && newData.val().length === 10"
+                  },
+                  "active": {
+                    ".validate": "newData.isBoolean()"
+                  },
+                  "accountSetupStatus": {
+                    ".validate": "newData.val() === 'pending_manual_setup'"
+                  },
+                  "appointedByUid": {
+                    ".validate": "newData.isString()"
+                  },
+                  "createdAt": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "testOnly": {
+                    ".validate": "newData.val() === true"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              }
+            },
+            "national": {
+              "appointments": {
+                "$positionId": {
+                  ".validate": "($positionId === 'president' || $positionId === 'vice_president' || $positionId === 'national_viewer_1' || $positionId === 'national_viewer_2' || $positionId === 'national_viewer_3') && newData.hasChildren(['appointmentId', 'role', 'position', 'fullName', 'phone', 'email', 'appointmentDate', 'active', 'accountSetupStatus', 'appointedByUid', 'createdAt', 'testOnly']) && newData.child('appointmentId').val() === $positionId && ((($positionId === 'president') && newData.child('role').val() === 'president') || (($positionId === 'vice_president') && newData.child('role').val() === 'vice_president') || (($positionId === 'national_viewer_1' || $positionId === 'national_viewer_2' || $positionId === 'national_viewer_3') && newData.child('role').val() === 'national_viewer')) && newData.child('fullName').isString() && newData.child('fullName').val().length > 0 && newData.child('fullName').val().length <= 120 && newData.child('phone').isString() && newData.child('phone').val().length <= 32 && newData.child('email').isString() && newData.child('email').val().length > 0 && newData.child('email').val().length <= 254 && newData.child('appointmentDate').isString() && newData.child('appointmentDate').val().length === 10 && newData.child('active').isBoolean() && newData.child('accountSetupStatus').val() === 'pending_manual_setup' && newData.child('appointedByUid').val() === auth.uid && newData.child('createdAt').isNumber() && newData.child('testOnly').val() === true",
+                  "appointmentId": {
+                    ".validate": "newData.isString()"
+                  },
+                  "role": {
+                    ".validate": "newData.isString()"
+                  },
+                  "position": {
+                    ".validate": "newData.isString()"
+                  },
+                  "fullName": {
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 120"
+                  },
+                  "phone": {
+                    ".validate": "newData.isString() && newData.val().length <= 32"
+                  },
+                  "email": {
+                    ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 254"
+                  },
+                  "appointmentDate": {
+                    ".validate": "newData.isString() && newData.val().length === 10"
+                  },
+                  "active": {
+                    ".validate": "newData.isBoolean()"
+                  },
+                  "accountSetupStatus": {
+                    ".validate": "newData.val() === 'pending_manual_setup'"
+                  },
+                  "appointedByUid": {
+                    ".validate": "newData.isString()"
+                  },
+                  "createdAt": {
+                    ".validate": "newData.isNumber()"
+                  },
+                  "testOnly": {
+                    ".validate": "newData.val() === true"
+                  },
+                  "$other": {
+                    ".validate": false
+                  }
+                }
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

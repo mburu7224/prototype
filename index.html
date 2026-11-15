@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>National Church Administration System</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="brand-panel">
+      <div class="brand-mark">✦</div>
+      <p class="eyebrow">KENYA • NATIONAL ADMINISTRATION</p>
+      <h1>Church Membership &amp; Shabbat Attendance</h1>
+      <p class="brand-copy">A secure national system for membership records, congregation administration and attendance reporting.</p>
+    </section>
+
+    <section class="auth-panel">
+      <div id="authView">
+        <h2>Administrator sign in</h2>
+        <p class="muted">Sign in with your authorized administrator account.</p>
+
+        <form id="signInForm">
+          <label for="email">Email address</label>
+          <input id="email" type="email" autocomplete="username" required>
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required>
+          <button type="submit" class="primary-button">Sign in</button>
+        </form>
+
+        <p class="small-note">First-Founder registration has already been completed for this project. Sign in using your existing authorized account. Administrator management is not enabled yet.</p>
+      </div>
+
+      <div id="verificationView" class="hidden" role="status" aria-live="polite">
+        <h2>Verifying administrator access</h2>
+        <p id="verificationMessage" class="muted">Checking your authenticated account and assigned role…</p>
+      </div>
+
+      <div id="accessDeniedView" class="hidden" role="alert">
+        <h2>Administrator access unavailable</h2>
+        <p id="accessDeniedMessage" class="muted">Your account could not be verified.</p>
+        <button id="deniedSignOutButton" class="signout-button" type="button">Sign out</button>
+      </div>
+
+      <div id="dashboardView" class="hidden dashboard">
+        <header class="dashboard-header">
+          <div class="dashboard-brand">
+            <input id="dashboardSidebarToggle" class="sidebar-toggle-input" type="checkbox" aria-label="Toggle navigation sidebar">
+            <label for="dashboardSidebarToggle" class="sidebar-toggle-button" title="Toggle navigation sidebar" aria-label="Toggle navigation sidebar"><span aria-hidden="true">☰</span></label>
+            <span class="dashboard-brand-mark" aria-hidden="true">✦</span>
+            <div class="dashboard-brand-copy">
+              <p class="eyebrow">KENYA • NATIONAL ADMINISTRATION</p>
+              <h2>Administration dashboard</h2>
+              <p class="muted" id="welcomeName">Welcome</p>
+            </div>
+          </div>
+          <div id="founderTestingControls" class="hidden" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
+            <button id="resetFounderTestingButton" class="signout-button" type="button">Reset</button>
+            <label for="founderControlSelect">Founder Control</label>
+            <select id="founderControlSelect" aria-label="Founder Control">
+              <option value="founder.html">Founder Dashboard</option>
+              <option value="president.html">President Dashboard</option>
+              <option value="governor.html">Governor Dashboard</option>
+              <option value="chairman.html">Chairman Dashboard</option>
+            </select>
+            <button id="founderTestingSignOutButton" class="signout-button" type="button">Sign Out</button>
+          </div>
+          <button id="signOutButton" class="signout-button" type="button">Sign Out</button>
+        </header>
+
+        <label for="dashboardSidebarToggle" class="sidebar-backdrop" aria-hidden="true"></label>
+
+        <nav class="dashboard-nav" aria-label="Administration sections">
+          <div class="nav-group" aria-label="Overview">
+            <span class="nav-group-label">Overview</span>
+            <button type="button" class="nav-button active" data-screen="dashboard" aria-current="page" title="Dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span></button>
+            <button type="button" class="nav-button" data-screen="reports" title="Reports"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Reports</span></button>
+          </div>
+          <div class="nav-group" aria-label="Organisation">
+            <span class="nav-group-label">Organisation</span>
+            <button type="button" class="nav-button" data-screen="national-team" title="National Team"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">National Team</span></button>
+            <button type="button" class="nav-button" data-screen="governor-areas" title="Governor Areas"><span class="nav-icon" aria-hidden="true">◎</span><span class="nav-label">Governor Areas</span></button>
+            <button type="button" class="nav-button" data-screen="congregations" title="Congregations"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Congregations</span></button>
+          </div>
+          <div class="nav-group" aria-label="Community">
+            <span class="nav-group-label">Community</span>
+            <button type="button" class="nav-button" data-screen="main-members" title="Main Members"><span class="nav-icon" aria-hidden="true">♧</span><span class="nav-label">Main Members</span></button>
+            <button type="button" class="nav-button" data-screen="shabbat-attendance" title="Shabbat Attendance"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-label">Shabbat Attendance</span></button>
+            <button type="button" class="nav-button" data-screen="visitors" title="Visitors"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Visitors</span></button>
+          </div>
+          <div class="nav-group" aria-label="Administration">
+            <span class="nav-group-label">Administration</span>
+            <button type="button" class="nav-button" data-screen="administration" title="Administration and Permissions"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Administration and Permissions</span></button>
+            <button type="button" class="nav-button" data-screen="overseer" title="Overseer Area"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Overseer Area</span></button>
+          </div>
+        </nav>
+
+        <section class="dashboard-workspace" aria-label="Dashboard workspace">
+        <div id="founderTestingBanner" class="notice hidden" role="status" aria-live="polite">
+          <strong id="founderTestingDashboardName"></strong><br>
+          <strong>TEST DATA — NOT REAL ORGANISATION DATA</strong>
+        </div>
+
+        <div id="founderMonitoringBanner" class="founder-monitoring-banner hidden" role="status" aria-live="polite">
+          <strong id="founderMonitoringMessage"></strong>
+          <button id="returnToFounderDashboard" class="signout-button" type="button">Return to Founder Dashboard</button>
+        </div>
+
+        <section class="welcome-panel">
+          <div><span class="muted">SIGNED-IN ROLE</span><strong id="roleName">Checking access…</strong><small id="locationName">Checking assigned scope…</small></div>
+          <div class="welcome-symbol">✦</div>
+        </section>
+        <div id="accessMessage" class="notice" role="status"></div>
+
+        <section id="screen-dashboard" class="dashboard-screen">
+          <section class="role-dashboard-card">
+            <div class="section-heading">
+              <div>
+                <h3 id="roleDashboardTitle">Administrator dashboard</h3>
+                <p id="roleDashboardScope" class="muted"></p>
+              </div>
+              <span id="roleDashboardLabel" class="live-label">ROLE VERIFIED</span>
+            </div>
+            <p id="roleDashboardSummary" class="role-dashboard-summary"></p>
+            <div id="roleDashboardResponsibilities" class="role-dashboard-responsibilities"></div>
+            <p id="roleDashboardLimit" class="small-note"></p>
+            <section id="founderRoleSwitcher" class="founder-role-switcher hidden" aria-labelledby="founderRoleSwitcherTitle">
+              <h4 id="founderRoleSwitcherTitle">Founder Testing Mode</h4>
+              <p class="muted">Start an isolated test session. Test registrations do not create Firebase Authentication accounts or change live organisation records.</p>
+              <label for="founderDashboardSelect">Monitor Other Dashboards</label>
+              <select id="founderDashboardSelect">
+                <option value="founder.html">Founder Dashboard</option>
+                <option value="president.html">President Dashboard</option>
+                <option value="governor.html">Governor Dashboard</option>
+                <option value="chairman.html">Chairman Dashboard</option>
+              </select>
+              <button id="startFounderTestingButton" class="secondary-button" type="button">Start Founder Testing</button>
+              <p class="small-note">Your authenticated Firebase UID and registered Founder role remain unchanged. Testing requires the project owner to review and publish the separate testing-path rules.</p>
+            </section>
+          </section>
+
+          <section id="nationalOverviewSection" class="dashboard-section">
+            <div class="section-heading"><div><h3>National overview</h3><p class="muted">Summary figures will appear as the modules are connected.</p></div><span class="live-label">FOUNDATION</span></div>
+            <div class="stat-grid">
+              <article class="stat-card"><span>Total registered youth</span><strong>—</strong><small>Member register not connected yet</small></article>
+              <article class="stat-card"><span>Countries</span><strong>—</strong><small>Country data not connected yet</small></article>
+              <article class="stat-card"><span>Governor Areas</span><strong>—</strong><small>Area directory not connected yet</small></article>
+              <article class="stat-card"><span>Congregations</span><strong>—</strong><small>Congregation directory not connected yet</small></article>
+              <article class="stat-card"><span>Shabbat attendance</span><strong>—</strong><small>Attendance module not connected yet</small></article>
+            </div>
+          </section>
+
+          <section id="systemModulesSection" class="dashboard-section">
+            <div class="section-heading"><div><h3>System modules</h3><p class="muted">These sections are not connected to record storage yet.</p></div></div>
+            <div class="module-grid">
+              <article class="module-card"><span class="module-icon">01</span><div><strong>Administration &amp; permissions</strong><p>Founder, Headquarters and Lower Headquarters roles</p></div><span class="status">STARTED</span></article>
+              <article class="module-card"><span class="module-icon">02</span><div><strong>National member register</strong><p>Unique member IDs and home congregation records</p></div><span class="status pending">NEXT</span></article>
+              <article class="module-card"><span class="module-icon">03</span><div><strong>Shabbat attendance</strong><p>Absent-first entry and session finalization</p></div><span class="status pending">PLANNED</span></article>
+              <article class="module-card"><span class="module-icon">04</span><div><strong>Guests &amp; visitors</strong><p>First-time guests and cross-congregation visits</p></div><span class="status pending">PLANNED</span></article>
+              <article class="module-card"><span class="module-icon">05</span><div><strong>Reports &amp; dashboards</strong><p>National and local summaries with export options</p></div><span class="status pending">PLANNED</span></article>
+              <article class="module-card"><span class="module-icon">06</span><div><strong>Audit &amp; recovery</strong><p>Change history, backups and secure handover</p></div><span class="status pending">PLANNED</span></article>
+            </div>
+          </section>
+          <section id="localDashboardNotice" class="dashboard-section hidden">
+            <div class="section-heading">
+              <div>
+                <h3 id="localDashboardHeading"></h3>
+                <p id="localDashboardScope" class="muted"></p>
+              </div>
+              <span class="live-label">ASSIGNED SCOPE</span>
+            </div>
+            <div class="empty-state">
+              <strong>Scoped records are not connected</strong>
+              <p id="localDashboardUnavailable"></p>
+            </div>
+          </section>
+          <p class="dashboard-footnote">This is the initial dashboard shell. Figures and management actions will become live as each secure module is implemented.</p>
+        </section>
+
+        <section id="screen-national-team" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>National Team</h3><p class="muted">National leadership and team overview.</p></div></div>
+          <div class="empty-state"><strong>National Team module not connected</strong><p>No team records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-governor-areas" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Governor Areas</h3><p class="muted">Manageable area structure for national administration.</p></div></div>
+          <div class="empty-state"><strong>Governor Areas module not connected</strong><p>No area records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-congregations" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Congregations</h3><p class="muted">Congregation directory and organization.</p></div></div>
+          <div class="empty-state"><strong>Congregations module not connected</strong><p>No congregation records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-main-members" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Main Members</h3><p class="muted">Registered youth membership overview.</p></div></div>
+          <div class="empty-state"><strong>Main Members module not connected</strong><p>No member records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-shabbat-attendance" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Shabbat Attendance</h3><p class="muted">Attendance sessions and summaries.</p></div></div>
+          <div class="empty-state"><strong>Shabbat Attendance module not connected</strong><p>No attendance records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-visitors" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Visitors</h3><p class="muted">Visitor and guest information.</p></div></div>
+          <div class="empty-state"><strong>Visitors module not connected</strong><p>No visitor records are displayed or stored in this stage.</p></div>
+        </section>
+        <section id="screen-reports" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Reports</h3><p class="muted">National and local summaries.</p></div></div>
+          <div class="empty-state"><strong>Reports module not connected</strong><p>No reports or figures are generated in this stage.</p></div>
+        </section>
+        <section id="screen-administration" class="dashboard-screen hidden">
+          <div id="adminManagementSection" class="dashboard-section hidden">
+          <div class="section-heading">
+            <div>
+              <h3>Administration &amp; permissions</h3>
+              <p class="muted">Founder management of the fixed oversight seats and separate national organisation positions.</p>
+            </div>
+            <span class="live-label">FOUNDER CONTROLS</span>
+          </div>
+
+          <section class="leadership-registration">
+            <div class="section-heading">
+              <div>
+                <h3>Four-person oversight leadership</h3>
+                <p class="muted">The existing Founder is seat 1. Only the three remaining fixed seats can be appointed here.</p>
+              </div>
+            </div>
+            <div id="adminOversightAppointmentsMessage" class="notice" role="status">Loading saved oversight positions…</div>
+            <div id="oversightPositionDirectory" class="appointment-position-grid" aria-live="polite">
+              <div class="notice">Loading oversight positions…</div>
+            </div>
+
+            <div class="national-organisation-heading">
+              <div>
+                <h3>Separate national organisation</h3>
+                <p class="muted">Five fixed positions, separate from the oversight seats.</p>
+              </div>
+              <button id="createNationalOrganisation" class="secondary-button compact-button" type="button" aria-expanded="false" aria-controls="nationalPositionDirectory">Create National Organisation</button>
+            </div>
+            <div id="nationalPositionDirectory" class="hidden">
+              <div id="nationalAppointmentsMessage" class="notice" role="status">Open this section to load national positions.</div>
+              <div id="nationalPositionCards" class="appointment-position-grid"></div>
+            </div>
+
+            <section id="appointmentFormPanel" class="appointment-form-panel hidden" aria-live="polite">
+              <div class="section-heading">
+                <div>
+                  <h3 id="appointmentFormTitle">Register leadership appointment</h3>
+                  <p id="appointmentFormSubtitle" class="muted"></p>
+                </div>
+              </div>
+              <form id="appointmentForm">
+                <label for="appointmentFullName">Full name</label>
+                <input id="appointmentFullName" name="fullName" type="text" maxlength="120" autocomplete="name" required>
+                <label for="appointmentPhone">Phone number</label>
+                <input id="appointmentPhone" name="phone" type="tel" maxlength="32" autocomplete="tel" required>
+                <label for="appointmentEmail">Email address</label>
+                <input id="appointmentEmail" name="email" type="email" maxlength="254" autocomplete="email" required>
+                <label for="appointmentPhoto">Photograph (optional)</label>
+                <input id="appointmentPhoto" name="photo" type="file" accept="image/*">
+                <p class="small-note">Photograph upload is unavailable because Firebase Storage access is not configured in this stage. The selected file will not be uploaded or saved.</p>
+                <label for="appointmentDate">Appointment date (automatic)</label>
+                <input id="appointmentDate" name="appointmentDate" type="date" readonly required>
+                <label for="appointmentActive">Account status</label>
+                <select id="appointmentActive" name="active" required>
+                  <option value="true">Active appointment</option>
+                  <option value="false">Inactive appointment</option>
+                </select>
+                <label for="appointmentAccountSetup">Account setup status</label>
+                <input id="appointmentAccountSetup" type="text" value="Pending manual Firebase Authentication setup" readonly>
+                <p class="small-note">This submits an appointment request only. It does not create a Firebase Authentication account or generate a password. The project owner must provision the account and UID-linked administrator record manually before dashboard access is available.</p>
+                <div class="appointment-form-actions">
+                  <button id="saveAppointmentButton" class="primary-button" type="submit">Submit appointment request</button>
+                  <button id="cancelAppointmentButton" class="signout-button" type="button">Cancel</button>
+                </div>
+                <p id="appointmentFormMessage" class="message" role="status" aria-live="polite"></p>
+              </form>
+            </section>
+          </section>
+
+          <div class="admin-role-grid">
+            <article class="admin-role-card">
+              <strong>Oversight leadership</strong>
+              <span class="admin-limit">Maximum 4 people, including the existing Founder</span>
+              <ul>
+                <li>Founder — existing Permanent Overseer 1 seat</li>
+                <li>Permanent Overseer 2 and 3 — equal oversight</li>
+                <li>Overseer Area Viewer — read-only fourth seat</li>
+              </ul>
+            </article>
+            <article class="admin-role-card">
+              <strong>National organisation</strong>
+              <span class="admin-limit">Five separate national positions</span>
+              <ul>
+                <li>President and Vice President</li>
+                <li>National Viewers 1, 2, and 3 — read-only</li>
+                <li>National Viewers are separate from the Overseer Area Viewer</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="admin-directory-heading">
+            <div>
+              <strong>Current administrator records</strong>
+              <p class="muted">This list is read from Realtime Database. It does not create or change accounts.</p>
+            </div>
+            <button id="refreshAdminDirectory" class="secondary-button compact-button" type="button">Refresh list</button>
+          </div>
+          <div id="adminDirectoryMessage" class="notice" role="status">Loading administrator records…</div>
+          <div id="adminDirectory" class="admin-directory" aria-live="polite"></div>
+          <p class="small-note">For safety, appointment, removal and permission changes are not enabled in this stage. We will add them only after the database rules can enforce the limits and authority securely.</p>
+          </div>
+          <div id="nonFounderAdminMessage" class="empty-state hidden">
+            <strong>Administration &amp; Permissions</strong>
+            <p>This read-only administrator directory is available to the Founder account only. Administration changes are not enabled.</p>
+          </div>
+        </section>
+
+        <section id="screen-overseer" class="dashboard-screen hidden">
+          <div class="section-heading">
+            <div>
+              <h3>Overseer Area</h3>
+              <p class="muted">Four positions: three equal Permanent Overseers and one strictly read-only viewer.</p>
+            </div>
+            <span class="live-label">FOUNDATION ONLY</span>
+          </div>
+          <div class="notice">Saved oversight appointments are shown below when the project owner has published the proposed narrow database rules. Proposal, approval, and other administrative actions remain disabled.</div>
+
+          <div id="overseerAppointmentsMessage" class="notice" role="status">Loading saved oversight appointments…</div>
+          <div id="overseerAppointmentDirectory" class="overseer-position-grid" aria-live="polite">
+            <div class="notice">Saved oversight positions have not loaded yet.</div>
+          </div>
+
+          <div class="overseer-actions" aria-label="Overseer information">
+            <button type="button" class="secondary-button compact-button" data-detail-toggle="overseer-responsibilities" aria-controls="overseer-responsibilities" aria-expanded="false">View Overseer responsibilities</button>
+            <button type="button" class="secondary-button compact-button" data-detail-toggle="overseer-permissions" aria-controls="overseer-permissions" aria-expanded="false">View permission details</button>
+            <button type="button" class="secondary-button compact-button" data-detail-toggle="overseer-approval-requirements" aria-controls="overseer-approval-requirements" aria-expanded="false">View approval requirements</button>
+            <button type="button" class="secondary-button compact-button" data-scroll-target="proposed-leadership-changes">Open proposed leadership changes</button>
+          </div>
+
+          <section id="overseer-responsibilities" class="overseer-detail hidden" tabindex="-1">
+            <h4>Permanent Overseer responsibilities</h4>
+            <p>All three Permanent Overseers share equal, system-wide oversight. No one position is automatically senior to the other two. Sensitive appointments, removals, and changes to the permanent leadership structure require the three-position approval process below.</p>
+          </section>
+          <section id="overseer-permissions" class="overseer-detail hidden" tabindex="-1">
+            <h4>Overseer permission summary</h4>
+            <ul>
+              <li><strong>Three Permanent Overseers:</strong> planned equal system-wide oversight; may propose sensitive changes and approve only for their own position. Cannot independently enact sensitive changes or approve for another Overseer.</li>
+              <li><strong>Overseer Area Viewer:</strong> may view all information in the Overseer area; cannot add, edit, delete, appoint, remove, approve, reject, or change anything, and has no administrative controls.</li>
+              <li><strong>All four positions:</strong> appointment, removal, approval, and other privileged operations are not enabled in this foundation.</li>
+            </ul>
+          </section>
+          <section id="overseer-approval-requirements" class="overseer-detail hidden" tabindex="-1">
+            <h4>Approval requirements</h4>
+            <p>Three distinct approvals from the three Permanent Overseer positions are required for a sensitive leadership action. If a Permanent Overseer initiates a proposal, the other two must independently approve it. An initiator cannot approve on behalf of another Overseer. No proposal or approval workflow is connected yet.</p>
+          </section>
+
+          <section id="proposed-leadership-changes" class="dashboard-section proposal-section">
+            <div class="section-heading">
+              <div>
+                <h3 tabindex="-1">Proposed sensitive leadership changes</h3>
+                <p class="muted">Proposals and approval records are not connected in this stage.</p>
+              </div>
+              <span class="live-label">NOT ENABLED</span>
+            </div>
+            <div class="empty-state">
+              <strong>No proposals are recorded</strong>
+              <p>This empty state is not an approval status. Creating, approving, rejecting, completing, appointing, or removing leadership requires a trusted secure implementation that is not available here.</p>
+            </div>
+            <div class="approval-status-key" aria-label="Approval status definitions">
+              <span>Status definitions only:</span>
+              <span class="approval-status">Awaiting approval</span>
+              <span class="approval-status">Approved</span>
+              <span class="approval-status">Rejected</span>
+              <span class="approval-status">Completed</span>
+            </div>
+            <p class="small-note">Three independent approvals are required: one from each Permanent Overseer position. Status labels above define possible future states only; no action or approval record is implied.</p>
+          </section>
+
+          <section class="dashboard-section permission-foundation">
+            <div class="section-heading">
+              <div>
+                <h3>Leadership and permission foundation</h3>
+                <p class="muted">Planned role distinctions only; no accounts or permissions are assigned by this screen.</p>
+              </div>
+            </div>
+            <div class="permission-role-grid">
+              <article class="permission-role-card"><strong>Founder</strong><p>Original system setup authority. The Founder appointment structure is limited to eight people total, including the original Founder.</p></article>
+              <article class="permission-role-card"><strong>Three Permanent Overseers</strong><p>Equal, permanent system-wide oversight positions; sensitive leadership actions require three distinct approvals.</p></article>
+              <article class="permission-role-card"><strong>Overseer Area Viewer</strong><p>Separate fourth Overseer-area position. Read-only; no administrative controls or changes.</p></article>
+              <article class="permission-role-card"><strong>President and Vice President</strong><p>National leadership roles; detailed permissions are not enabled in this foundation.</p></article>
+              <article class="permission-role-card"><strong>Three National Viewers</strong><p>Separate from the Overseer Area Viewer. Each is planned to view the same national information as the President across all countries, without making changes.</p></article>
+              <article class="permission-role-card"><strong>Governor</strong><p>Governor-area leadership role; scoped permissions are not enabled.</p></article>
+              <article class="permission-role-card"><strong>Vice Governor and Governor Area team</strong><p>Governor-area team roles; scoped permissions are not enabled.</p></article>
+              <article class="permission-role-card"><strong>Congregation Chairman and Vice Chairman</strong><p>Congregation leadership roles; scoped permissions are not enabled.</p></article>
+              <article class="permission-role-card"><strong>Local congregation data-entry officers</strong><p>Local data-entry roles; write access and controls are not enabled.</p></article>
+            </div>
+            <p class="small-note">This role map does not grant access. Enforcing these permissions requires a secure authorization design and database rules; current Firebase rules remain unchanged.</p>
+          </section>
+        </section>
+        </section>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite"></div>
+      <p class="footer-note">Authorized administrators only • Kenya</p>
+    </section>
+  </main>
+  <script type="module" src="app.js" onerror="document.getElementById('message').textContent='The application code could not load. Open this project through VS Code Live Server or Firebase Hosting, then refresh.';document.getElementById('message').className='message error';"></script>
+</body>
+</html>
