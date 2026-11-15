@@ -758,7 +758,10 @@ async function loadAdministratorDashboard(user) {
     "Checking the authenticated UID against its Realtime Database administrator record…";
 
   try {
-    if (user.emailVerified !== true) {
+    await user.reload();
+    await user.getIdToken(true);
+
+    if (auth.currentUser?.emailVerified !== true) {
       showAccessDenied("Verify your email address through Firebase Authentication before accessing administrator dashboards.");
       return;
     }
