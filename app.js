@@ -1,5 +1,9 @@
 import { auth, database } from "./firebase.js";
-import { FOUNDER_MONITORING_ENABLED } from "./monitoring-config.js";
+import {
+  DEVELOPMENT_MODE_ALLOWED_EMAIL,
+  DEVELOPMENT_MODE_ENABLED,
+  FOUNDER_MONITORING_ENABLED
+} from "./monitoring-config.js";
 import {
   signInWithEmailAndPassword,
   onAuthStateChanged,
@@ -55,6 +59,16 @@ let verifiedRoleRoute = "";
 let existingFounder = null;
 let isFounderTestingMode = false;
 let isFounderTestingPreview = false;
+let isDevelopmentMode = false;
+const DEVELOPMENT_MODE_SESSION_KEY = "churchSystemDevelopmentPreviewUid";
+
+function clearDevelopmentModeSession() {
+  try {
+    sessionStorage.removeItem(DEVELOPMENT_MODE_SESSION_KEY);
+  } catch (error) {
+    console.error("Development preview state could not be cleared:", error);
+  }
+}
 
 const APPOINTMENT_GROUPS = [
   {
@@ -408,6 +422,16 @@ async function loadAppointmentGroup(group) {
     : ["nationalAppointmentsMessage"];
   const messages = messageIds.map((id) => document.getElementById(id)).filter(Boolean);
 
+  if (isDevelopmentMode) {
+    targetIds.forEach((id) => renderAppointmentGroup(group, {}, id));
+    messages.forEach((message) => {
+      message.textContent =
+        "Development preview only. Appointment records are not loaded, and Firebase writes are disabled.";
+      message.classList.remove("error");
+    });
+    return true;
+  }
+
   if (messages.length) {
     messages.forEach((message) => {
       message.textContent = "Loading saved appointment positions from Realtime Database…";
@@ -452,6 +476,91 @@ async function loadAppointmentGroup(group) {
   return true;
 }
 
+function renderDevelopmentDashboard(user) {
+  isDevelopmentMode = true;
+  isFounderMonitoring = false;
+  isFounderTestingMode = false;
+  isFounderTestingPreview = false;
+  existingFounder = null;
+  verifiedRoleRoute = "";
+
+  configureDashboardNavigation("founder");
+  configureDashboardContent("founder", "Unavailable in Development Mode");
+  renderRoleDashboardDetails(
+    ROLE_DEFINITIONS.founder,
+    "Interface preview only. No Founder role or live administrator access has been granted.",
+    "DEVELOPMENT MODE"
+  );
+  document.getElementById("dashboardView").classList.remove("hidden");
+  document.getElementById("authView").classList.add("hidden");
+  document.getElementById("verificationView").classList.add("hidden");
+  document.getElementById("accessDeniedView").classList.add("hidden");
+  document.getElementById("welcomeName").textContent =
+    `Development Preview — ${user.email || "verified account"}`;
+  document.getElementById("roleName").textContent =
+    "Development Mode — no administrator role verified";
+  document.getElementById("locationName").textContent =
+    "Live organisational data is unavailable";
+  document.getElementById("accessMessage").textContent =
+    "DEVELOPMENT MODE — NOT LIVE ADMINISTRATOR ACCESS. Interface interactions are available; Firebase organisational data and database actions are disabled.";
+  document.querySelector(".dashboard-header h2").textContent =
+    "Founder Dashboard — Development Mode";
+  document.title = "Founder Dashboard — Development Mode";
+
+  document.getElementById("developmentModeBanner").classList.remove("hidden");
+  document.getElementById("founderTestingBanner").classList.add("hidden");
+  document.getElementById("founderMonitoringBanner").classList.add("hidden");
+  document.getElementById("founderTestingControls").classList.add("hidden");
+  document.getElementById("founderRoleSwitcher").classList.add("hidden");
+  document.getElementById("adminManagementSection").classList.remove("hidden");
+  document.getElementById("nonFounderAdminMessage").classList.add("hidden");
+  document.getElementById("signOutButton").classList.remove("hidden");
+  document.getElementById("founderTestingSignOutButton").classList.add("hidden");
+  document.getElementById("adminDirectoryMessage").textContent =
+    "Development preview only. Administrator records are not loaded.";
+  document.getElementById("adminDirectory").replaceChildren();
+  document.getElementById("nationalPositionDirectory").classList.add("hidden");
+  document.getElementById("appointmentFormPanel").classList.add("hidden");
+  activateScreen("dashboard");
+}
+
+async function enterDevelopmentModeIfRequested(user) {
+  if (!DEVELOPMENT_MODE_ENABLED) {
+    clearDevelopmentModeSession();
+    return false;
+  }
+
+  let requestedUid;
+  try {
+    requestedUid = sessionStorage.getItem(DEVELOPMENT_MODE_SESSION_KEY);
+  } catch (error) {
+    console.error("Development preview state could not be read:", error);
+    return false;
+  }
+  if (!requestedUid) return false;
+
+  try {
+    await user.reload();
+    await user.getIdToken(true);
+    const currentUser = auth.currentUser;
+    if (
+      currentUser?.uid !== requestedUid ||
+      currentUser.emailVerified !== true ||
+      currentUser.email?.toLowerCase() !== DEVELOPMENT_MODE_ALLOWED_EMAIL.toLowerCase()
+    ) {
+      clearDevelopmentModeSession();
+      return false;
+    }
+
+    renderDevelopmentDashboard(currentUser);
+    return true;
+  } catch (error) {
+    console.error("Development preview authentication refresh failed:", error);
+    clearDevelopmentModeSession();
+    return false;
+  }
+}
+
 async function loadAppointmentDirectories() {
   await loadAppointmentGroup(APPOINTMENT_GROUPS[0]);
   const nationalSection = document.getElementById("nationalPositionDirectory");
@@ -462,6 +571,13 @@ async function loadAppointmentDirectories() {
 
 async function saveLeadershipAppointment(event) {
   event.preventDefault();
+  if (isDevelopmentMode) {
+    const message = document.getElementById("appointmentFormMessage");
+    message.textContent =
+      "Development Mode is interface-only. The form was not saved to Firebase or any database.";
+    message.className = "message error";
+    return;
+  }
   if (verifiedRoleRoute !== "founder" || (isFounderMonitoring && !isFounderTestingMode)) {
     showMessage("Founder appointment actions are unavailable in read-only monitoring mode.", "error");
     return;
@@ -550,12 +666,19 @@ async function saveLeadershipAppointment(event) {
   }
 }
 
-function showAccessDenied(message) {
+function showAccessDenied(message, offerDevelopmentMode = false) {
   authView.classList.add("hidden");
   verificationView.classList.add("hidden");
   dashboardView.classList.add("hidden");
   accessDeniedView.classList.remove("hidden");
   document.getElementById("accessDeniedMessage").textContent = message;
+  const canOfferDevelopmentMode =
+    offerDevelopmentMode &&
+    DEVELOPMENT_MODE_ENABLED &&
+    typeof auth.currentUser?.email === "string" &&
+    auth.currentUser.email?.toLowerCase() === DEVELOPMENT_MODE_ALLOWED_EMAIL.toLowerCase();
+  document.getElementById("developmentModeButton")
+    ?.classList.toggle("hidden", !canOfferDevelopmentMode);
   verifiedRoleRoute = "";
 }
 
@@ -639,6 +762,7 @@ function renderRoleDashboard(verifiedRole) {
   configureDashboardContent(pageDashboardRoute, assignedScope);
 
   const monitoringBanner = document.getElementById("founderMonitoringBanner");
+  document.getElementById("developmentModeBanner").classList.add("hidden");
   if (isFounderMonitoring && !isFounderTestingMode) {
     monitoringBanner.classList.remove("hidden");
     document.getElementById("founderMonitoringMessage").textContent =
@@ -757,24 +881,30 @@ async function loadAdministratorDashboard(user) {
   document.getElementById("verificationMessage").textContent =
     "Checking the authenticated UID against its Realtime Database administrator record…";
 
+  if (IS_ROLE_DASHBOARD_PAGE && currentPage === "founder.html") {
+    if (await enterDevelopmentModeIfRequested(user)) return;
+  }
+
+  let emailVerifiedConfirmed = false;
   try {
     await user.reload();
     await user.getIdToken(true);
 
     if (auth.currentUser?.emailVerified !== true) {
-      showAccessDenied("Verify your email address through Firebase Authentication before accessing administrator dashboards.");
+      showAccessDenied("Verify your email address through Firebase Authentication before accessing administrator dashboards.", true);
       return;
     }
+    emailVerifiedConfirmed = true;
 
     const snapshot = await get(ref(database, `administrators/${user.uid}`));
     if (!snapshot.exists()) {
-      showAccessDenied("You are signed in, but there is no administrator record for this Firebase Authentication UID. Administrative access has been denied.");
+      showAccessDenied("You are signed in, but there is no administrator record for this Firebase Authentication UID. Administrative access has been denied.", true);
       return;
     }
 
     const verifiedRole = resolveVerifiedRole(snapshot.val());
     if (verifiedRole.error) {
-      showAccessDenied(verifiedRole.error);
+      showAccessDenied(verifiedRole.error, true);
       return;
     }
 
@@ -807,7 +937,8 @@ async function loadAdministratorDashboard(user) {
   } catch (error) {
     console.error("Administrator record verification failed:", error);
     showAccessDenied(
-      `Firebase Authentication succeeded, but the administrator record could not be verified. Check current Realtime Database read permissions and the database URL. ${friendlyError(error)}`
+      `Firebase Authentication succeeded, but the administrator record could not be verified. Check current Realtime Database read permissions and the database URL. ${friendlyError(error)}`,
+      emailVerifiedConfirmed
     );
     showMessage(friendlyError(error), "error");
   }
@@ -838,6 +969,13 @@ async function loadAdminDirectory() {
   const message = document.getElementById("adminDirectoryMessage");
   const directory = document.getElementById("adminDirectory");
   if (!section || !message || !directory) return;
+
+  if (isDevelopmentMode) {
+    message.textContent =
+      "Development preview only. Administrator records are not loaded, and Firebase access is disabled.";
+    directory.replaceChildren();
+    return;
+  }
 
   message.textContent = isFounderTestingMode
     ? "Loading simulated administrator registrations from your Founder testing path…"
@@ -942,6 +1080,7 @@ document.getElementById("createNationalOrganisation").addEventListener("click", 
 async function signOutCurrentUser() {
   try {
     await signOut(auth);
+    clearDevelopmentModeSession();
     if (IS_ROLE_DASHBOARD_PAGE) {
       window.location.replace("index.html");
     } else {
@@ -953,6 +1092,10 @@ async function signOutCurrentUser() {
 }
 
 async function startFounderTesting() {
+  if (isDevelopmentMode) {
+    showMessage("Founder testing requires a verified Founder administrator record. Development Mode has no database access.", "error");
+    return;
+  }
   const uid = auth.currentUser?.uid;
   const destination = document.getElementById("founderDashboardSelect")?.value;
   if (verifiedRoleRoute !== "founder" || !uid || !Object.hasOwn(ROLE_DASHBOARD_PAGES, destination)) {
@@ -984,6 +1127,10 @@ async function startFounderTesting() {
 }
 
 async function resetFounderTestingData() {
+  if (isDevelopmentMode) {
+    showMessage("Reset is unavailable in Development Mode. No testing or organisational database was accessed.", "error");
+    return;
+  }
   if (verifiedRoleRoute !== "founder" || !isFounderTestingMode || !auth.currentUser?.uid) {
     showMessage("Only the authenticated Founder in testing mode can reset Founder test data.", "error");
     return;
@@ -1014,6 +1161,50 @@ async function resetFounderTestingData() {
 document.getElementById("signOutButton").addEventListener("click", signOutCurrentUser);
 document.getElementById("founderTestingSignOutButton")?.addEventListener("click", signOutCurrentUser);
 document.getElementById("deniedSignOutButton").addEventListener("click", signOutCurrentUser);
+document.getElementById("developmentModeButton")?.addEventListener("click", async (event) => {
+  const button = event.currentTarget;
+  const deniedMessage = document.getElementById("accessDeniedMessage");
+  const user = auth.currentUser;
+  if (
+    !DEVELOPMENT_MODE_ENABLED ||
+    !user ||
+    user.email?.toLowerCase() !== DEVELOPMENT_MODE_ALLOWED_EMAIL.toLowerCase()
+  ) {
+    deniedMessage.textContent = DEVELOPMENT_MODE_ENABLED
+      ? "Development Mode is available only to the configured developer account."
+      : "Development Mode is disabled.";
+    return;
+  }
+
+  button.disabled = true;
+  try {
+    await user.reload();
+    await user.getIdToken(true);
+    const currentUser = auth.currentUser;
+    if (
+      !currentUser ||
+      currentUser.email?.toLowerCase() !== DEVELOPMENT_MODE_ALLOWED_EMAIL.toLowerCase()
+    ) {
+      button.classList.add("hidden");
+      deniedMessage.textContent =
+        "Firebase could not confirm the configured developer account. Development Mode was not opened.";
+      return;
+    }
+    if (currentUser.emailVerified !== true) {
+      deniedMessage.textContent =
+        "Verify your email address through Firebase Authentication first. Development Mode does not bypass email verification or grant live administrator access.";
+      return;
+    }
+    sessionStorage.setItem(DEVELOPMENT_MODE_SESSION_KEY, currentUser.uid);
+    window.location.assign("founder.html");
+  } catch (error) {
+    console.error("Could not start the Development Mode preview:", error);
+    deniedMessage.textContent =
+      `Development Mode could not refresh Firebase Authentication. ${friendlyError(error)}`;
+  } finally {
+    button.disabled = false;
+  }
+});
 document.getElementById("founderDashboardSelect")?.addEventListener("change", (event) => {
   if (verifiedRoleRoute !== "founder" || !FOUNDER_MONITORING_ENABLED || isFounderTestingMode) {
     event.currentTarget.value = "founder.html";
@@ -1051,6 +1242,7 @@ function activateScreen(screenName) {
   }
   if (
     screenName === "overseer" &&
+    !isDevelopmentMode &&
     !["founder", "overseer", "overseer-viewer"].includes(verifiedRoleRoute)
   ) {
     showMessage("The Overseer Area is not available for this administrator role.", "error");
@@ -1110,6 +1302,8 @@ onAuthStateChanged(auth, async (user) => {
   if (!user) {
     verifiedRoleRoute = "";
     isFounderTestingMode = false;
+    isDevelopmentMode = false;
+    clearDevelopmentModeSession();
     authView.classList.remove("hidden");
     verificationView.classList.add("hidden");
     accessDeniedView.classList.add("hidden");
@@ -1118,6 +1312,7 @@ onAuthStateChanged(auth, async (user) => {
     if (IS_ROLE_DASHBOARD_PAGE) window.location.replace("index.html");
     return;
   }
+  isDevelopmentMode = false;
   activateScreen("dashboard");
   await loadAdministratorDashboard(user);
 });

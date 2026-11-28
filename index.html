@@ -38,6 +38,7 @@
 
       <div id="accessDeniedView" class="hidden" role="alert">
         <h2>Administrator access unavailable</h2>
+        <button id="developmentModeButton" class="secondary-button hidden" type="button">Continue to Founder Dashboard (Development Mode)</button>
         <p id="accessDeniedMessage" class="muted">Your account could not be verified.</p>
         <button id="deniedSignOutButton" class="signout-button" type="button">Sign out</button>
       </div>
@@ -96,6 +97,11 @@
         </nav>
 
         <section class="dashboard-workspace" aria-label="Dashboard workspace">
+        <div id="developmentModeBanner" class="notice error hidden" role="alert">
+          <strong>DEVELOPMENT MODE — NOT LIVE ADMINISTRATOR ACCESS</strong>
+          <p>Interface preview only. Firebase organisational data is not loaded, and database actions are disabled.</p>
+        </div>
+
         <div id="founderTestingBanner" class="notice hidden" role="status" aria-live="polite">
           <strong id="founderTestingDashboardName"></strong><br>
           <strong>TEST DATA — NOT REAL ORGANISATION DATA</strong>

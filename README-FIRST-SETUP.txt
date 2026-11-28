@@ -77,6 +77,9 @@ The app requires both Firebase Authentication email verification and an active r
 
 The Founder-only dashboard switch is controlled by FOUNDER_MONITORING_ENABLED in monitoring-config.js. It rechecks the signed-in UID and Founder record on every page, retains the Founder identity, and hides Founder controls during preview. Set the value to false to disable monitoring. Dashboard shells reuse the existing index.html markup, app.js, and style.css.
 
+TEMPORARY DEVELOPMENT MODE
+When the configured developer account cannot pass administrator-record verification, the access-denied screen offers a UI-only Founder dashboard preview. The button may be shown before email verification, but clicking it refreshes Firebase Authentication and refuses entry unless the email is verified. DEVELOPMENT_MODE_ENABLED in monitoring-config.js controls this feature; set it to false before production. Development Mode does not verify or grant a Founder role, does not read organisational or Founder testing records, and blocks all database writes and resets. It supports layout, navigation, and form validation only. Firebase-backed testing remains available only through the normal verified Founder account and its separate testing rules.
+
 This update does not add Governor Area, congregation, member, or attendance data services. Those dashboard sections remain empty placeholders because their data paths and role-specific read rules are not configured. The proposed database.rules.json now requires Firebase's email_verified token claim for each existing authenticated read/write grant; the rules have not been deployed or emulator-tested. Client-side checks protect dashboard navigation but do not replace server-side Firebase rules; the project owner must review and publish the proposed rules before relying on server-side email verification enforcement.
 
 FOUNDER TESTING MODE
