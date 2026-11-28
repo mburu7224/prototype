@@ -1,6 +1,7 @@
 import { auth, database } from "./firebase.js";
 import {
   DEVELOPMENT_MODE_ALLOWED_EMAIL,
+  DEVELOPMENT_MODE_AUTO_LAUNCH,
   DEVELOPMENT_MODE_ENABLED,
   FOUNDER_MONITORING_ENABLED
 } from "./monitoring-config.js";
@@ -55,6 +56,14 @@ const verificationView = document.getElementById("verificationView");
 const accessDeniedView = document.getElementById("accessDeniedView");
 const dashboardView = document.getElementById("dashboardView");
 const messageBox = document.getElementById("message");
+
+if (DEVELOPMENT_MODE_ENABLED && DEVELOPMENT_MODE_AUTO_LAUNCH) {
+  authView.classList.add("hidden");
+  verificationView.classList.remove("hidden");
+  document.getElementById("verificationMessage").textContent =
+    "Opening the Founder dashboard in temporary Development Mode. Login and live data access are disabled.";
+}
+
 let verifiedRoleRoute = "";
 let existingFounder = null;
 let isFounderTestingMode = false;
@@ -496,7 +505,7 @@ function renderDevelopmentDashboard(user) {
   document.getElementById("verificationView").classList.add("hidden");
   document.getElementById("accessDeniedView").classList.add("hidden");
   document.getElementById("welcomeName").textContent =
-    `Development Preview — ${user.email || "verified account"}`;
+    `Development Preview — ${user?.email || "login disabled"}`;
   document.getElementById("roleName").textContent =
     "Development Mode — no administrator role verified";
   document.getElementById("locationName").textContent =
@@ -508,6 +517,10 @@ function renderDevelopmentDashboard(user) {
   document.title = "Founder Dashboard — Development Mode";
 
   document.getElementById("developmentModeBanner").classList.remove("hidden");
+  document.getElementById("developmentModeNotice").textContent =
+    DEVELOPMENT_MODE_AUTO_LAUNCH
+      ? "LOGIN TEMPORARILY DISABLED. This is an interface preview only; no administrator role is assumed, Firebase organisational data is not loaded, and database actions are disabled."
+      : "Interface preview only. Firebase organisational data is not loaded, and database actions are disabled.";
   document.getElementById("founderTestingBanner").classList.add("hidden");
   document.getElementById("founderMonitoringBanner").classList.add("hidden");
   document.getElementById("founderTestingControls").classList.add("hidden");
@@ -1299,6 +1312,18 @@ window.addEventListener("hashchange", () => {
 });
 
 onAuthStateChanged(auth, async (user) => {
+  if (DEVELOPMENT_MODE_ENABLED && DEVELOPMENT_MODE_AUTO_LAUNCH) {
+    verifiedRoleRoute = "";
+    isDevelopmentMode = true;
+    clearDevelopmentModeSession();
+    if (currentPage !== "founder.html") {
+      window.location.replace("founder.html");
+      return;
+    }
+    renderDevelopmentDashboard(user);
+    return;
+  }
+
   if (!user) {
     verifiedRoleRoute = "";
     isFounderTestingMode = false;
