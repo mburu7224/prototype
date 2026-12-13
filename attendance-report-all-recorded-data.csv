@@ -1,0 +1,28 @@
+﻿"Church Membership & Shabbat Attendance — Local Report"
+"Reporting period","All recorded data"
+"Session count","0"
+"Registered members","3"
+"New members in period","3"
+"Unique members present","0"
+"Member attendance instances present","0"
+"Member attendance instances absent","0"
+"Member attendance not accounted for","0"
+"Guest records","0"
+"Guest attendance instances","0"
+"Total confirmed attendance instances","0"
+"Confirmed attendance rate","Not available"
+
+"Shabbat Session Summary"
+"Date","Session ID","Status","Members","Present","Absent","Not marked","Under Review","Guests present","Total attendance","Confirmed rate"
+
+"Registered Members"
+"Membership ID","Name","Date joined","Status"
+"DRAFT-E8188CC0","raycharl karanja","2026-12-02","Active"
+"DRAFT-06845E68","mburu karanja","2026-12-02","Active"
+"DRAFT-779B8EB8","jane kihugu","2026-12-02","Active"
+
+"Member Attendance Records"
+"Shabbat date","Membership ID","Name","Recorded status","Dispute reason"
+
+"Guest Records"
+"Shabbat date","Guest name","Contact","Recorded status","Invited by"

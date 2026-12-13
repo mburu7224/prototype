@@ -4,7 +4,13 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>National Church Administration System</title>
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20261207-governor-views-r2">
+  <script>
+    if (!window.location.hash &&
+      (window.location.pathname.endsWith("/") || window.location.pathname.endsWith("/index.html"))) {
+      window.location.replace(new URL("founder.html", window.location.href).href);
+    }
+  </script>
 </head>
 <body>
   <main class="page-shell">
@@ -38,7 +44,7 @@
 
       <div id="accessDeniedView" class="hidden" role="alert">
         <h2>Administrator access unavailable</h2>
-        <button id="developmentModeButton" class="secondary-button hidden" type="button">Continue to Founder Dashboard (Development Mode)</button>
+        <button id="developmentModeButton" class="secondary-button hidden" type="button">Open Founder Dashboard</button>
         <p id="accessDeniedMessage" class="muted">Your account could not be verified.</p>
         <button id="deniedSignOutButton" class="signout-button" type="button">Sign out</button>
       </div>
@@ -48,34 +54,152 @@
           <div class="dashboard-brand">
             <input id="dashboardSidebarToggle" class="sidebar-toggle-input" type="checkbox" aria-label="Toggle navigation sidebar">
             <label for="dashboardSidebarToggle" class="sidebar-toggle-button" title="Toggle navigation sidebar" aria-label="Toggle navigation sidebar"><span aria-hidden="true">☰</span></label>
-            <span class="dashboard-brand-mark" aria-hidden="true">✦</span>
+            <button id="dashboardIdentityButton" class="dashboard-logo-button" type="button" aria-label="Show application identity" aria-controls="dashboardIdentityPopover" aria-expanded="false" title="Application identity">
+              <img src="cmsa-logo.png/Blue%20and%20Gold%20Heritage%20Emblem.png" alt="">
+            </button>
             <div class="dashboard-brand-copy">
-              <p class="eyebrow">KENYA • NATIONAL ADMINISTRATION</p>
-              <h2>Administration dashboard</h2>
-              <p class="muted" id="welcomeName">Welcome</p>
+              <strong class="dashboard-brand-title">Church Membership &amp; Shabbat Attendance</strong>
+              <span class="dashboard-brand-subtitle">National Administration</span>
+            </div>
+            <div id="dashboardIdentityPopover" class="dashboard-identity-popover hidden" role="status">
+              <strong>Church Membership &amp; Shabbat Attendance</strong>
+              <span>National Administration</span>
             </div>
           </div>
-          <div id="founderTestingControls" class="hidden" style="display:flex;align-items:center;flex-wrap:wrap;gap:8px">
-            <button id="resetFounderTestingButton" class="signout-button" type="button">Reset</button>
-            <label for="founderControlSelect">Founder Control</label>
-            <select id="founderControlSelect" aria-label="Founder Control">
-              <option value="founder.html">Founder Dashboard</option>
-              <option value="president.html">President Dashboard</option>
-              <option value="governor.html">Governor Dashboard</option>
-              <option value="chairman.html">Chairman Dashboard</option>
-            </select>
-            <button id="founderTestingSignOutButton" class="signout-button" type="button">Sign Out</button>
+          <div id="chairmanHeaderActions" class="dashboard-header-actions hidden">
+            <div class="dashboard-header-icons">
+              <button id="chairmanNotificationsButton" class="chairman-notifications-button" type="button" aria-label="Notifications are not connected">
+                <span aria-hidden="true">🔔</span>
+                <span class="chairman-notification-label">Notifications</span>
+              </button>
+              <div class="chairman-profile-container">
+                <button id="chairmanProfileButton" class="chairman-profile" type="button" aria-label="Profile" aria-controls="chairmanProfilePopover" aria-expanded="false" title="Profile">
+                  <span class="chairman-profile-mark" aria-hidden="true">♙</span>
+                  <img id="chairmanHeaderPhoto" class="chairman-profile-photo hidden" alt="">
+                  <span class="chairman-profile-copy"><strong id="chairmanHeaderName"></strong></span>
+                </button>
+                <div id="chairmanProfilePopover" class="chairman-profile-popover hidden" role="region" aria-label="Profile information">
+                  <strong id="chairmanProfilePopoverName" class="hidden"></strong>
+                  <small id="chairmanProfilePopoverPosition" class="hidden"></small>
+                  <small id="chairmanProfilePopoverEmail" class="hidden"></small>
+                  <a id="profileLoginAction" class="profile-menu-action hidden" href="index.html">Login</a>
+                  <button id="chairmanProfileSignOutButton" class="profile-menu-action signout-button hidden" type="button" aria-label="Logout">Logout</button>
+                </div>
+              </div>
+            </div>
+            <div class="dashboard-switcher-controls">
+              <div id="governorSelectionContainer" class="governor-selection-container hidden">
+                <button id="governorSelectionButton" class="governor-selection-button" type="button" aria-haspopup="menu" aria-controls="governorSelectionMenu" aria-expanded="false">
+                  Select Governor <span aria-hidden="true">▾</span>
+                </button>
+                <div id="governorSelectionMenu" class="governor-selection-menu hidden" role="menu" aria-label="Prototype Governor areas"></div>
+              </div>
+              <div class="dashboard-switcher-container">
+                <button id="dashboardSwitcherButton" class="dashboard-switcher-button" type="button" aria-haspopup="menu" aria-controls="dashboardSwitcherMenu" aria-expanded="false">
+                  Dashboard Switcher <span aria-hidden="true">▾</span>
+                </button>
+                <div id="dashboardSwitcherMenu" class="dashboard-switcher-menu hidden" role="menu" aria-label="Administrative dashboards">
+                  <a role="menuitem" href="chairman.html">Chairman Dashboard</a>
+                  <a role="menuitem" href="governor.html">Governor Dashboard</a>
+                  <a role="menuitem" href="president.html">President Dashboard</a>
+                  <a role="menuitem" href="founder.html">Founder Dashboard</a>
+                  <a role="menuitem" href="founder.html#/overseer">Overseer Area <small>Existing workspace</small></a>
+                  <small class="dashboard-switcher-notice">Production access remains subject to Firebase authentication and role checks.</small>
+                </div>
+              </div>
+            </div>
           </div>
-          <button id="signOutButton" class="signout-button" type="button">Sign Out</button>
         </header>
 
         <label for="dashboardSidebarToggle" class="sidebar-backdrop" aria-hidden="true"></label>
 
         <nav class="dashboard-nav" aria-label="Administration sections">
+          <div id="governorNavigation" class="governor-navigation hidden" aria-label="Governor navigation">
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="true" aria-controls="governorNavDashboard">
+                <span class="nav-icon" aria-hidden="true">⌂</span><span>Dashboard</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavDashboard" class="governor-nav-submenu">
+                <button type="button" class="nav-button governor-nav-link active" data-screen="dashboard" data-governor-view="area-overview" aria-current="page"><span class="nav-label">Area Overview</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavReports">
+                <span class="nav-icon" aria-hidden="true">▤</span><span>Reports</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavReports" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="report-area"><span class="nav-label">Area Reports</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="report-village"><span class="nav-label">Village Performance Report</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="report-membership"><span class="nav-label">Membership Reports</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="report-attendance"><span class="nav-label">Shabbat Attendance Report</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="report-guests"><span class="nav-label">Guest Report</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavLeadership">
+                <span class="nav-icon" aria-hidden="true">♙</span><span>Leadership Team</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavLeadership" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="leadership-appoint"><span class="nav-label">Village Leadership Appointment</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="leadership-all"><span class="nav-label">Village Leadership</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="leadership-vacancies"><span class="nav-label">Leadership Vacancy</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="leadership-directory"><span class="nav-label">Leadership Directory</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavVillages">
+                <span class="nav-icon" aria-hidden="true">▦</span><span>Village Network</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavVillages" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="villages-all"><span class="nav-label">All Villages</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="villages-approved"><span class="nav-label">Approved Villages</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="village-propose"><span class="nav-label">Proposed New Village</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="village-directory"><span class="nav-label">Village Directory</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavMembership">
+                <span class="nav-icon" aria-hidden="true">♧</span><span>Network Membership</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavMembership" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="membership-all"><span class="nav-label">All Members in My Area</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="membership-village"><span class="nav-label">Members by Village</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="membership-changes"><span class="nav-label">Membership Changes</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavIntelligence">
+                <span class="nav-icon" aria-hidden="true">▥</span><span>Area Intelligence</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavIntelligence" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="intelligence-villages"><span class="nav-label">Village Performance</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="intelligence-attendance"><span class="nav-label">Shabbat Attendance</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="intelligence-growth"><span class="nav-label">Membership Growth</span></button>
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="intelligence-monitoring"><span class="nav-label">Area Monitoring</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavNotifications">
+                <span class="nav-icon" aria-hidden="true">♢</span><span>Notifications &amp; Alerts</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavNotifications" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="notifications"><span class="nav-label">Area Notifications</span></button>
+              </div>
+            </section>
+            <section class="governor-nav-group">
+              <button class="governor-nav-trigger" type="button" aria-expanded="false" aria-controls="governorNavSettings">
+                <span class="nav-icon" aria-hidden="true">⚙</span><span>Governor Settings</span><span class="governor-nav-chevron" aria-hidden="true">⌄</span>
+              </button>
+              <div id="governorNavSettings" class="governor-nav-submenu hidden">
+                <button type="button" class="nav-button governor-nav-link" data-screen="governor-module" data-governor-view="settings"><span class="nav-label">Settings &amp; Permissions</span></button>
+              </div>
+            </section>
+          </div>
           <div class="nav-group" aria-label="Overview">
             <span class="nav-group-label">Overview</span>
             <button type="button" class="nav-button active" data-screen="dashboard" aria-current="page" title="Dashboard"><span class="nav-icon" aria-hidden="true">⌂</span><span class="nav-label">Dashboard</span></button>
             <button type="button" class="nav-button" data-screen="reports" title="Reports"><span class="nav-icon" aria-hidden="true">▤</span><span class="nav-label">Reports</span></button>
+            <button type="button" class="nav-button" data-screen="notifications" title="Notifications"><span class="nav-icon" aria-hidden="true">🔔</span><span class="nav-label">Notifications</span></button>
           </div>
           <div class="nav-group" aria-label="Organisation">
             <span class="nav-group-label">Organisation</span>
@@ -84,32 +208,54 @@
             <button type="button" class="nav-button" data-screen="congregations" title="Congregations"><span class="nav-icon" aria-hidden="true">▦</span><span class="nav-label">Congregations</span></button>
           </div>
           <div class="nav-group" aria-label="Community">
-            <span class="nav-group-label">Community</span>
+            <span id="communityNavLabel" class="nav-group-label">Community</span>
             <button type="button" class="nav-button" data-screen="main-members" title="Main Members"><span class="nav-icon" aria-hidden="true">♧</span><span class="nav-label">Main Members</span></button>
             <button type="button" class="nav-button" data-screen="shabbat-attendance" title="Shabbat Attendance"><span class="nav-icon" aria-hidden="true">✓</span><span class="nav-label">Shabbat Attendance</span></button>
             <button type="button" class="nav-button" data-screen="visitors" title="Visitors"><span class="nav-icon" aria-hidden="true">◉</span><span class="nav-label">Visitors</span></button>
+            <button type="button" class="nav-button hidden" data-screen="register-member" title="Register Member"><span class="nav-icon" aria-hidden="true">＋</span><span class="nav-label">Register Member</span></button>
+            <button type="button" class="nav-button hidden" data-screen="leadership-team" title="Leadership Team"><span class="nav-icon" aria-hidden="true">♙</span><span class="nav-label">Leadership Team</span></button>
+            <button type="button" class="nav-button hidden" data-screen="settings" title="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span></button>
           </div>
           <div class="nav-group" aria-label="Administration">
             <span class="nav-group-label">Administration</span>
             <button type="button" class="nav-button" data-screen="administration" title="Administration and Permissions"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Administration and Permissions</span></button>
             <button type="button" class="nav-button" data-screen="overseer" title="Overseer Area"><span class="nav-icon" aria-hidden="true">◈</span><span class="nav-label">Overseer Area</span></button>
+              <button type="button" class="nav-button" data-screen="president-settings" title="Settings"><span class="nav-icon" aria-hidden="true">⚙</span><span class="nav-label">Settings</span></button>
+          </div>
+          <div id="sidebarAuthActions" class="sidebar-auth-actions">
+            <a id="sidebarLoginAction" class="sidebar-auth-action hidden" href="index.html" aria-label="Login" title="Login"><span class="sidebar-auth-icon" aria-hidden="true">↪</span><span>Login</span></a>
+            <button id="sidebarLogoutAction" class="sidebar-auth-action hidden" type="button" aria-label="Logout" title="Logout"><span class="sidebar-auth-icon" aria-hidden="true">⇥</span><span>Logout</span></button>
+          </div>
+          <div class="sidebar-identity" aria-label="Application identity">
+            <img class="sidebar-identity-mark" src="cmsa-logo.png/Blue%20and%20Gold%20Heritage%20Emblem.png" alt="">
+            <span class="sidebar-identity-name">Church Membership &amp; Shabbat Attendance</span>
           </div>
         </nav>
 
         <section class="dashboard-workspace" aria-label="Dashboard workspace">
-        <div id="developmentModeBanner" class="notice error hidden" role="alert">
-          <strong>DEVELOPMENT MODE — NOT LIVE ADMINISTRATOR ACCESS</strong>
-          <p id="developmentModeNotice">Interface preview only. Firebase organisational data is not loaded, and database actions are disabled.</p>
-        </div>
-
         <div id="founderTestingBanner" class="notice hidden" role="status" aria-live="polite">
           <strong id="founderTestingDashboardName"></strong><br>
           <strong>TEST DATA — NOT REAL ORGANISATION DATA</strong>
+          <div id="founderTestingControls" class="founder-testing-controls hidden">
+            <button id="resetFounderTestingButton" class="signout-button" type="button" aria-label="Reset founder test data" title="Reset"><span aria-hidden="true">↻</span><span>Reset</span></button>
+            <label for="founderControlSelect">Founder Control</label>
+            <select id="founderControlSelect" aria-label="Founder Control">
+              <option value="founder.html">Founder Dashboard</option>
+              <option value="president.html">President Dashboard</option>
+              <option value="governor.html">Governor Dashboard</option>
+              <option value="chairman.html">Chairman Dashboard</option>
+            </select>
+          </div>
         </div>
 
         <div id="founderMonitoringBanner" class="founder-monitoring-banner hidden" role="status" aria-live="polite">
           <strong id="founderMonitoringMessage"></strong>
           <button id="returnToFounderDashboard" class="signout-button" type="button">Return to Founder Dashboard</button>
+        </div>
+
+        <div id="localDevelopmentBanner" class="notice hidden" role="status" aria-live="polite">
+          Local development access is limited to this computer. No Firebase identity, role, or assigned area is verified.
+          Do not enter real personal information; browser-local records are not encrypted or backed up.
         </div>
 
         <section class="welcome-panel">
@@ -119,7 +265,7 @@
         <div id="accessMessage" class="notice" role="status"></div>
 
         <section id="screen-dashboard" class="dashboard-screen">
-          <section class="role-dashboard-card">
+          <section id="roleDashboardCard" class="role-dashboard-card">
             <div class="section-heading">
               <div>
                 <h3 id="roleDashboardTitle">Administrator dashboard</h3>
@@ -143,6 +289,165 @@
               <button id="startFounderTestingButton" class="secondary-button" type="button">Start Founder Testing</button>
               <p class="small-note">Your authenticated Firebase UID and registered Founder role remain unchanged. Testing requires the project owner to review and publish the separate testing-path rules.</p>
             </section>
+          </section>
+
+          <section id="governorDashboardHome" class="governor-dashboard-home hidden" aria-label="Governor Area overview">
+            <header class="governor-overview-heading">
+              <div>
+                <p class="eyebrow">AREA COMMAND CENTRE</p>
+                <h2>Governor Area Overview</h2>
+                <p id="governorAreaContext" class="muted">Assigned Governor Area is unavailable.</p>
+              </div>
+              <span class="live-label">AREA-SCOPED VIEW</span>
+            </header>
+            <p id="governorScopeNotice" class="notice governor-scope-notice" role="status" aria-live="polite"></p>
+
+            <section class="governor-stat-grid" aria-label="Governor Area summary">
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">▦</span><div><span>Directory Congregations</span><strong id="governorVillageCount">—</strong><small>Default reference entries; not registration proof</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">▣</span><div><span>Registered Congregations</span><strong id="governorRegisteredCongregationCount">—</strong><small>Matching local operational records</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">♧</span><div><span>Registered Members</span><strong id="governorMemberCount">—</strong><small>Matching area-scoped local records</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">✓</span><div><span>Active Members</span><strong id="governorActiveMemberCount">—</strong><small>Local status recorded as Active</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">−</span><div><span>Inactive Members</span><strong id="governorInactiveMemberCount">—</strong><small>Local status recorded as Inactive</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">＋</span><div><span>Recent Registrations</span><strong id="governorRecentRegistrationCount">—</strong><small>Dated within the last 30 days</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">♙</span><div><span>Recorded Leadership Appointments</span><strong id="governorLeadershipCount">—</strong><small>Explicit local appointment records</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">◉</span><div><span>Guests</span><strong id="governorGuestCount">—</strong><small>Guests in scoped attendance sessions</small></div></article>
+              <article class="governor-stat-card"><span class="governor-stat-icon" aria-hidden="true">▤</span><div><span>Confirmed Attendance</span><strong id="governorAttendanceRate">—</strong><small id="governorAttendanceDate">No scoped session available</small></div></article>
+            </section>
+
+            <div class="governor-dashboard-grid">
+              <section class="governor-panel governor-panel-wide">
+                <div class="governor-panel-heading">
+                    <div><h3>Congregations in this Governor Area</h3><p>Directory entries are references; operational status, membership, appointments and attendance require explicit matching local records.</p></div>
+                  <button type="button" class="governor-text-action" data-governor-open="report-village">View Village Reports <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="governor-table-wrap">
+                  <table class="governor-table">
+                    <thead><tr><th scope="col">Congregation</th><th scope="col">Members</th><th scope="col">Appointments</th><th scope="col">Sessions</th><th scope="col">Present / Late</th><th scope="col">Registration status</th></tr></thead>
+                    <tbody id="governorVillageRows"></tbody>
+                  </table>
+                </div>
+                <p id="governorVillageEmpty" class="governor-empty-state">No approved village records are available for this assigned area.</p>
+              </section>
+
+              <section class="governor-panel">
+                <div class="governor-panel-heading"><div><h3>Leadership Vacancy Monitor</h3><p>Explicit vacancy records only; empty seats are not inferred.</p></div><span class="governor-panel-mark" aria-hidden="true">♙</span></div>
+                <ul id="governorVacancyList" class="governor-vacancy-list"></ul>
+                <p id="governorVacancyEmpty" class="governor-empty-state compact">No explicit leadership vacancy records are available; empty positions are not inferred.</p>
+                <button type="button" class="governor-text-action" data-governor-open="leadership-vacancies">Review vacancies <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="governor-panel">
+                <div class="governor-panel-heading"><div><h3>Latest Shabbat Attendance</h3><p>Confirmed attendance from scoped local sessions.</p></div><span class="governor-panel-mark" aria-hidden="true">✓</span></div>
+                <div class="governor-latest-attendance">
+                  <strong id="governorLatestAttendanceCount">—</strong>
+                  <span id="governorLatestAttendanceLabel">No scoped session available</span>
+                </div>
+                <button type="button" class="governor-text-action" data-governor-open="intelligence-attendance">Monitor Shabbat Roll Call <span aria-hidden="true">→</span></button>
+              </section>
+
+              <section class="governor-panel">
+                <div class="governor-panel-heading"><div><h3>Quick Actions</h3><p>Open an existing Governor workspace.</p></div><span class="governor-panel-mark" aria-hidden="true">↗</span></div>
+                <div class="governor-quick-actions">
+                  <button type="button" data-governor-open="leadership-appoint">Review Leadership Appointments</button>
+                  <button type="button" data-governor-open="village-propose">Propose New Village</button>
+                  <button type="button" data-governor-open="membership-all">View Area Members</button>
+                  <button type="button" data-governor-open="report-area">View Area Reports</button>
+                </div>
+              </section>
+            </div>
+          </section>
+
+          <section id="chairmanDashboardHome" class="chairman-dashboard-home hidden" aria-label="Chairman dashboard overview">
+            <section class="chairman-welcome">
+              <div class="chairman-welcome-icon" aria-hidden="true">♧</div>
+              <div class="chairman-welcome-copy">
+                <p class="eyebrow">CONGREGATION DASHBOARD</p>
+                <h2 id="chairmanWelcomeHeading">Welcome</h2>
+                <p id="chairmanWelcomeContext">Manage your congregation's youth membership and Shabbat attendance.</p>
+                <small id="chairmanWelcomeScope">Assigned congregation is unavailable.</small>
+              </div>
+            </section>
+
+            <p id="chairmanTestStatsNotice" class="chairman-test-stats-note hidden" role="note">
+              Local browser records only. These figures are not live organisational totals.
+            </p>
+            <section id="chairmanStatsGrid" class="chairman-stat-grid" aria-label="Membership statistics">
+              <article class="chairman-stat-card chairman-stat-members">
+                <span class="chairman-stat-icon" aria-hidden="true">♧</span>
+                <div><span>Total Members</span><strong id="chairmanTotalMembersValue">—</strong><small id="chairmanTotalMembersNote">Browser-local records only</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-active">
+                <span class="chairman-stat-icon" aria-hidden="true">✓</span>
+                <div><span>Active Members</span><strong id="chairmanActiveMembersValue">—</strong><small id="chairmanActiveMembersNote">Marked Active in local records</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-inactive">
+                <span class="chairman-stat-icon" aria-hidden="true">−</span>
+                <div><span>Inactive Members</span><strong id="chairmanInactiveMembersValue">—</strong><small id="chairmanInactiveMembersNote">Marked Inactive in local records</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-new">
+                <span class="chairman-stat-icon" aria-hidden="true">☆</span>
+                <div><span id="chairmanNewRegistrationsLabel">New Registrations</span><strong id="chairmanNewRegistrationsValue">—</strong><small id="chairmanNewRegistrationsNote">Entered in the last 30 days</small></div>
+              </article>
+            </section>
+
+            <section class="chairman-functions">
+              <div class="chairman-section-heading">
+                <h3>Main Functions</h3>
+                <span class="live-label">CONGREGATION SCOPE</span>
+              </div>
+              <div class="chairman-function-grid">
+                <button class="chairman-function-card" type="button" data-screen="main-members">
+                  <span class="chairman-function-icon" aria-hidden="true">♧</span><strong>Member Register</strong><small>View member records</small>
+                </button>
+                <button class="chairman-function-card" type="button" data-screen="register-member">
+                  <span class="chairman-function-icon" aria-hidden="true">＋</span><strong>Register Member</strong><small>Save member locally</small>
+                </button>
+                <button class="chairman-function-card" type="button" data-screen="shabbat-attendance">
+                  <span class="chairman-function-icon" aria-hidden="true">✓</span><strong>Shabbat Attendance</strong><small>Manage sessions, roll call, and guests</small>
+                </button>
+                <button class="chairman-function-card" type="button" data-screen="reports">
+                  <span class="chairman-function-icon" aria-hidden="true">▤</span><strong>Reports</strong><small>Generate local membership and attendance reports</small>
+                </button>
+                <button class="chairman-function-card" type="button" data-screen="leadership-team">
+                  <span class="chairman-function-icon" aria-hidden="true">♙</span><strong>Leadership Team</strong><small>Appointed congregation leaders</small>
+                </button>
+                <button class="chairman-function-card" type="button" data-screen="settings">
+                  <span class="chairman-function-icon" aria-hidden="true">⚙</span><strong>Settings</strong><small>Preferences unavailable</small>
+                </button>
+              </div>
+            </section>
+
+            <div class="chairman-dashboard-lower">
+              <section class="chairman-panel">
+                <div class="chairman-panel-heading">
+                  <div><h3>Recent Member Registrations</h3>                  <p id="chairmanRecentRegistrationsNote">Latest records from this congregation</p></div>
+                  <button class="chairman-view-all" type="button" data-screen="main-members">View All <span aria-hidden="true">→</span></button>
+                </div>
+                <div class="chairman-table-wrap">
+                  <table class="chairman-member-table">
+                    <thead><tr><th scope="col">#</th><th scope="col">Name</th><th scope="col">Member ID</th><th scope="col">Date Joined</th><th scope="col">Status</th></tr></thead>
+                    <tbody id="chairmanRecentMemberRows"><tr><td colspan="5" class="chairman-no-data">No member records are displayed. Member data is not connected in this project stage.</td></tr></tbody>
+                  </table>
+                </div>
+              </section>
+
+              <section class="chairman-panel chairman-congregation-panel">
+                <div class="chairman-panel-heading"><div><h3>Your Congregation</h3><p>Assigned congregation details</p></div><span aria-hidden="true">ⓘ</span></div>
+                <dl class="chairman-congregation-details">
+                  <div><dt>Congregation</dt><dd id="chairmanCongregationName">Unavailable</dd></div>
+                  <div><dt>Membership target</dt><dd>Not configured</dd></div>
+                  <div><dt>Capacity limit</dt><dd>150 members*</dd></div>
+                  <div><dt>Current count</dt><dd>—</dd></div>
+                </dl>
+                <div class="chairman-progress-row"><span>Progress</span><span class="chairman-progress-track" role="img" aria-label="Progress unavailable until live member data is connected"><span></span></span><strong>—</strong></div>
+                  <p class="chairman-data-note">*Capacity stated in proposed rules; not deployed. Membership progress will appear when authorised congregation data is connected.</p>
+              </section>
+            </div>
+
+            <footer class="chairman-footer">
+              <span>Church Membership &amp; Shabbat Attendance · Version information unavailable</span>
+              <span id="chairmanConnectionStatus" aria-live="polite">Checking browser connection…</span>
+            </footer>
           </section>
 
           <section id="nationalOverviewSection" class="dashboard-section">
@@ -180,6 +485,22 @@
               <p id="localDashboardUnavailable"></p>
             </div>
           </section>
+          <section id="sharedLocalRecordsSummary" class="dashboard-section hidden" aria-label="Shared local testing data">
+            <div class="section-heading">
+              <div>
+                <h3 id="sharedLocalRecordsHeading">Shared Local Testing Data</h3>
+                <p id="sharedLocalRecordsMessage" class="muted" role="status"></p>
+              </div>
+              <span class="live-label">LOCAL ONLY</span>
+            </div>
+            <div class="stat-grid" aria-label="Shared local record totals">
+              <article class="stat-card"><span>Registered Members</span><strong id="sharedLocalMembersValue">—</strong><small>Shared browser-local member records</small></article>
+              <article class="stat-card"><span>Shabbat Sessions</span><strong id="sharedLocalSessionsValue">—</strong><small>Saved local attendance sessions</small></article>
+              <article class="stat-card"><span>Guest Records</span><strong id="sharedLocalGuestsValue">—</strong><small>Saved local guest entries</small></article>
+              <article class="stat-card"><span>Present Attendance Instances</span><strong id="sharedLocalAttendanceValue">—</strong><small>Members and guests present</small></article>
+              <article class="stat-card"><span>Absent Attendance Instances</span><strong id="sharedLocalAbsenceValue">—</strong><small>Members and guests marked absent</small></article>
+            </div>
+          </section>
           <p class="dashboard-footnote">This is the initial dashboard shell. Figures and management actions will become live as each secure module is implemented.</p>
         </section>
 
@@ -189,27 +510,603 @@
         </section>
         <section id="screen-governor-areas" class="dashboard-screen hidden">
           <div class="section-heading"><div><h3>Governor Areas</h3><p class="muted">Manageable area structure for national administration.</p></div></div>
-          <div class="empty-state"><strong>Governor Areas module not connected</strong><p>No area records are displayed or stored in this stage.</p></div>
+          <div id="presidentGovernorAreasContent" aria-live="polite"></div>
         </section>
         <section id="screen-congregations" class="dashboard-screen hidden">
           <div class="section-heading"><div><h3>Congregations</h3><p class="muted">Congregation directory and organization.</p></div></div>
-          <div class="empty-state"><strong>Congregations module not connected</strong><p>No congregation records are displayed or stored in this stage.</p></div>
+          <div id="presidentCongregationsContent" aria-live="polite"></div>
         </section>
         <section id="screen-main-members" class="dashboard-screen hidden">
-          <div class="section-heading"><div><h3>Main Members</h3><p class="muted">Registered youth membership overview.</p></div></div>
-          <div class="empty-state"><strong>Main Members module not connected</strong><p>No member records are displayed or stored in this stage.</p></div>
+          <div class="section-heading"><div><h3 id="mainMembersTitle">Main Members</h3><p class="muted">Registered youth membership overview.</p></div></div>
+          <div id="presidentMembersUnavailable" class="empty-state"><strong id="mainMembersUnavailableTitle">Loading Main Members</strong><p id="mainMembersUnavailableMessage">Reading the shared browser-local member records.</p></div>
+          <section id="presidentMainMembersPanel" class="chairman-local-tests" aria-label="National member directory">
+            <div id="presidentMembersContent"></div>
+          </section>
+          <section id="localTestMembersPanel" class="chairman-local-tests hidden" aria-label="Locally saved members">
+            <div class="chairman-registration-notice">
+              <strong>LOCAL BROWSER RECORDS — NOT SYNCED</strong>
+              <p>Member records are stored in this browser's localStorage. They are not encrypted or backed up, and are not sent to Firebase.</p>
+            </div>
+            <div class="chairman-local-tests-heading">
+              <div><h4>Saved Local Members</h4><p id="localTestMemberCount">0 records</p></div>
+              <button id="clearLocalTestMembersButton" class="secondary-button" type="button">Clear Local Members</button>
+            </div>
+            <p id="localTestMembersStatus" class="chairman-form-message" role="status" aria-live="polite"></p>
+            <div class="chairman-table-wrap">
+              <table class="chairman-member-table">
+              <thead><tr><th scope="col">Photo</th><th scope="col">Membership ID</th><th scope="col">Name</th><th scope="col">Gender</th><th scope="col">Phone</th><th scope="col">Alternative Phone</th><th scope="col">Email</th><th scope="col">Status</th><th scope="col">Occupation</th><th scope="col">Previous Congregation</th><th scope="col">Current Congregation</th><th scope="col">Date Joined</th></tr></thead>
+                <tbody id="localTestMemberRows"></tbody>
+              </table>
+            </div>
+            <p class="chairman-data-note">Photographs are stored only in this browser's local member records. Clear this browser's local records before sharing this device.</p>
+          </section>
+        </section>
+        <section id="screen-register-member" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Register Member</h3><p class="muted">Add a youth member to the assigned congregation.</p></div></div>
+          <div class="chairman-registration-notice" role="note">
+            <strong>LOCAL STORAGE — THIS BROWSER ONLY</strong>
+            <p>Member entries are saved in this browser's localStorage only. They are not encrypted, backed up, or sent to Firebase. Photographs are saved only in this browser.</p>
+          </div>
+          <form id="youthMemberRegistrationForm" class="chairman-registration-form">
+            <fieldset class="chairman-form-section">
+              <legend>1. Personal information</legend>
+              <div class="chairman-form-grid">
+                <div class="chairman-form-field">
+                  <label for="memberFullName">Full Name <span aria-hidden="true">*</span></label>
+                  <input id="memberFullName" name="fullName" type="text" autocomplete="name" maxlength="120" required>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberGender">Gender <span aria-hidden="true">*</span></label>
+                  <select id="memberGender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                  </select>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberPhone">Phone Number <span aria-hidden="true">*</span></label>
+                  <input id="memberPhone" name="phone" type="tel" autocomplete="tel" required>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberAlternativePhone">Alternative Phone Number</label>
+                  <input id="memberAlternativePhone" name="alternativePhone" type="tel" autocomplete="tel">
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberEmail">Email Address</label>
+                  <input id="memberEmail" name="email" type="email" autocomplete="email">
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberPhotograph">Member Photograph</label>
+                  <input id="memberPhotograph" name="photograph" type="file" accept="image/*" aria-describedby="memberPhotographNote">
+                  <small id="memberPhotographNote">Optional. Previewed on this device only; not uploaded.</small>
+                  <img id="memberPhotographPreview" class="chairman-photo-preview hidden" alt="Selected member photograph preview">
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="chairman-form-section">
+              <legend>2. Membership information</legend>
+              <div class="chairman-form-grid">
+                <div class="chairman-form-field">
+                  <label for="memberMembershipId">Membership ID <span class="chairman-field-hint">(automatically generated draft)</span></label>
+                  <input id="memberMembershipId" name="membershipId" type="text" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberDateJoined">Date Joined <span class="chairman-field-hint">(automatically generated)</span></label>
+                  <input id="memberDateJoined" name="dateJoined" type="date" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberStatus">Membership Status <span aria-hidden="true">*</span></label>
+                  <select id="memberStatus" name="membershipStatus" required>
+                    <option value="">Select status</option>
+                    <option value="Active">Active</option>
+                    <option value="Inactive">Inactive</option>
+                  </select>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberOccupation">Occupation <span aria-hidden="true">*</span></label>
+                  <select id="memberOccupation" name="occupation" required>
+                    <option value="">Select occupation</option>
+                    <option value="Student">Student</option>
+                    <option value="Employed">Employed</option>
+                    <option value="Self-employed">Self-employed</option>
+                    <option value="Unemployed">Unemployed</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="chairman-form-section">
+              <legend>3. Congregation information</legend>
+              <div class="chairman-form-grid">
+                <div class="chairman-form-field">
+                  <label for="memberPreviousCongregation">Previous Congregation</label>
+                  <input id="memberPreviousCongregation" name="previousCongregation" type="text">
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberCurrentCongregation">Current Congregation <span aria-hidden="true">*</span></label>
+                  <input id="memberCurrentCongregation" name="currentCongregation" type="text" readonly required>
+                  <small>Set from the authenticated administrator's assigned congregation.</small>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="chairman-form-section">
+              <legend>4. Automatically recorded by the system</legend>
+              <div class="chairman-form-grid chairman-metadata-grid">
+                <div class="chairman-form-field">
+                  <label for="memberRegistrationDateTime">Registration date and time</label>
+                  <input id="memberRegistrationDateTime" type="datetime-local" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberRegisteredBy">Registered by</label>
+                  <input id="memberRegisteredBy" type="text" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberGovernorAreaId">Governor Area ID</label>
+                  <input id="memberGovernorAreaId" type="text" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberCongregationId">Congregation ID</label>
+                  <input id="memberCongregationId" type="text" readonly>
+                </div>
+                <div class="chairman-form-field">
+                  <label for="memberRecordId">Unique member record ID <span class="chairman-field-hint">(draft)</span></label>
+                  <input id="memberRecordId" type="text" readonly>
+                </div>
+              </div>
+            </fieldset>
+
+            <label class="chairman-test-data-consent" for="localTestDataConsent">
+              <input id="localTestDataConsent" name="testDataConsent" type="checkbox" required>
+              <span>I understand these member details are saved only in this browser and are not sent to Firebase.</span>
+            </label>
+            <div class="chairman-registration-actions">
+              <button id="validateMemberRegistrationButton" class="primary-button" type="button">Save Member Locally</button>
+            </div>
+            <p id="memberRegistrationFormMessage" class="chairman-form-message" role="status" aria-live="polite">
+              Local saving is available in this browser. Official member IDs and Firebase registration remain unavailable.
+            </p>
+          </form>
         </section>
         <section id="screen-shabbat-attendance" class="dashboard-screen hidden">
-          <div class="section-heading"><div><h3>Shabbat Attendance</h3><p class="muted">Attendance sessions and summaries.</p></div></div>
-          <div class="empty-state"><strong>Shabbat Attendance module not connected</strong><p>No attendance records are displayed or stored in this stage.</p></div>
+          <div id="genericAttendanceFallback">
+            <div class="section-heading"><div><h3>Shabbat Attendance</h3><p class="muted">Attendance sessions and summaries.</p></div></div>
+            <div class="empty-state"><strong>Shabbat Attendance module not connected</strong><p>No live attendance records are displayed or stored in this stage.</p></div>
+          </div>
+          <div id="chairmanAttendanceView" class="hidden">
+          <div id="chairmanAttendanceModule" class="chairman-attendance">
+            <header class="chairman-attendance-header">
+              <span class="chairman-attendance-header-icon" aria-hidden="true">▦</span>
+              <div><p class="eyebrow">SHABBAT ATTENDANCE</p><h3>Shabbat Attendance Management Centre</h3><p id="attendanceScopeText">Development preview — no congregation assignment is verified.</p></div>
+              <span id="attendanceSessionStatus" class="attendance-session-status">Awaiting session</span>
+            </header>
+            <p id="attendanceTestDataNotice" class="attendance-test-notice" role="status">Local Storage only — attendance records stay in this browser and are not sent to Firebase.</p>
+            <p id="attendanceUnavailableNotice" class="empty-state hidden">Attendance data is not connected for this account. No local or live records are shown.</p>
+            <div id="attendanceDevelopmentContent">
+              <nav class="attendance-tabs" role="tablist" aria-label="Shabbat attendance sections">
+                <button id="attendanceOverviewTab" class="attendance-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="attendanceOverviewPanel" data-attendance-tab="overview">Overview</button>
+                <button id="attendanceMembersTab" class="attendance-tab" type="button" role="tab" aria-selected="false" aria-controls="attendanceMembersPanel" data-attendance-tab="members" tabindex="-1">Members</button>
+                <button id="attendanceGuestsTab" class="attendance-tab" type="button" role="tab" aria-selected="false" aria-controls="attendanceGuestsPanel" data-attendance-tab="guests" tabindex="-1">Guests</button>
+                <button id="attendanceRollCallTab" class="attendance-tab" type="button" role="tab" aria-selected="false" aria-controls="attendanceRollCallPanel" data-attendance-tab="roll-call" tabindex="-1">Shabbat Roll Call</button>
+                <button id="attendanceInsightsTab" class="attendance-tab" type="button" role="tab" aria-selected="false" aria-controls="attendanceInsightsPanel" data-attendance-tab="insights" tabindex="-1">Insights &amp; Reports</button>
+              </nav>
+              <section id="attendanceOverviewPanel" class="attendance-view" role="tabpanel" aria-labelledby="attendanceOverviewTab" data-attendance-panel="overview">
+              <div class="attendance-overview-toolbar">
+                <p>Trends and details are calculated from saved local member and Shabbat session records.</p>
+                <label for="attendanceOverviewPeriod">Reporting period
+                  <select id="attendanceOverviewPeriod">
+                    <option value="30">Last month</option>
+                    <option value="90">Last 3 months</option>
+                    <option value="180">Last 6 months</option>
+                    <option value="365">Last year</option>
+                    <option value="all">All records</option>
+                  </select>
+                </label>
+              </div>
+              <section class="chairman-attendance-stats" aria-label="Attendance overview">
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="registered" aria-label="View registered member growth details"><span>Registered Members</span><strong id="attendanceRegisteredCount">0</strong><small>Membership growth over time</small><span id="attendanceOverviewChartRegistered" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="present" aria-label="View members present details"><span>Members Present</span><strong id="attendancePresentCount">0</strong><small id="attendancePresentPercent">0% of registered members</small><span id="attendanceOverviewChartPresent" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="absent" aria-label="View members absent details"><span>Members Absent</span><strong id="attendanceAbsentCount">0</strong><small id="attendanceAbsentPercent">0% of registered members</small><span id="attendanceOverviewChartAbsent" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="guests" aria-label="View guest attendance details"><span>Guests Present</span><strong id="attendanceGuestCount">0</strong><small id="attendanceGuestPercent">0% of registered members</small><span id="attendanceOverviewChartGuests" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="overall" aria-label="View overall attendance details"><span>Overall Attendance</span><strong id="attendanceOverallPercent">0%</strong><small>Members and guests present</small><span id="attendanceOverviewChartOverall" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+                <article><button type="button" class="attendance-overview-card" data-overview-metric="unmarked" aria-label="View unrecorded attendance details"><span>Members Not Yet Matched/Recorded</span><strong id="attendanceUnmarkedCount">0</strong><small id="attendanceUnmarkedPercent">Attendance not yet accounted for</small><span id="attendanceOverviewChartUnmarked" class="attendance-overview-chart" aria-hidden="true"></span><span class="attendance-overview-open">View details →</span></button></article>
+              </section>
+
+              <section class="chairman-attendance-toolbar">
+                <div class="chairman-attendance-session-details">
+                  <header class="attendance-panel-heading"><span aria-hidden="true">▦</span><h4>Shabbat Session Details</h4></header>
+                  <dl>
+                    <div><dt>Session ID</dt><dd id="attendanceSessionId">No session selected</dd></div>
+                    <div><dt>Shabbat Date</dt><dd id="attendanceSessionDate">—</dd></div>
+                    <div><dt>Congregation</dt><dd id="attendanceSessionCongregation">Unavailable in preview</dd></div>
+                    <div><dt>Opened</dt><dd id="attendanceSessionOpened">—</dd></div>
+                    <div><dt>Closed</dt><dd id="attendanceSessionClosed">—</dd></div>
+                    <div><dt>Recorded By</dt><dd id="attendanceRecordedBy">Local test session</dd></div>
+                  </dl>
+                  <label class="attendance-session-date-picker" for="attendanceNewSessionDate">New session date<input id="attendanceNewSessionDate" type="date"></label>
+                </div>
+                <div class="chairman-attendance-actions">
+                  <button id="openAttendanceSessionButton" type="button" class="attendance-action-button action-open">＋ Open New Session</button>
+                  <button id="continueAttendanceSessionButton" type="button" class="attendance-action-button action-continue">▶ Continue Session</button>
+                  <button id="completeAttendanceSessionButton" type="button" class="attendance-action-button action-history">✓ Mark Completed</button>
+                  <button id="submitAttendanceSessionButton" type="button" class="attendance-action-button action-submit">⚑ Close and Submit</button>
+                  <button id="printAttendanceRegisterButton" type="button" class="attendance-action-button action-print">▣ Print Register</button>
+                  <button id="viewAttendanceSessionsButton" type="button" class="attendance-action-button action-history">◴ View Previous Sessions</button>
+                </div>
+              </section>
+              </section>
+
+              <section id="attendanceMembersPanel" class="attendance-view hidden" role="tabpanel" aria-labelledby="attendanceMembersTab" data-attendance-panel="members" aria-hidden="true">
+              <section class="attendance-register-single">
+                <article class="chairman-attendance-panel">
+                  <header class="attendance-panel-heading attendance-panel-heading-row"><div><span aria-hidden="true">♧</span><h4>Member Attendance Register</h4></div><span id="attendanceMemberPaginationSummary">0 members</span></header>
+                  <div class="attendance-table-controls">
+                    <label class="attendance-search"><span aria-hidden="true">⌕</span><input id="attendanceMemberSearch" type="search" placeholder="Search member name or ID"></label>
+                    <label class="attendance-status-filter">Filter <select id="attendanceMemberStatusFilter"><option value="all">All statuses</option><option>Present</option><option>Absent</option><option>Late</option><option>Excused</option><option>Not Marked</option></select></label>
+                    <button id="markAllMembersPresentButton" type="button" class="secondary-button">Mark All Present</button>
+                    <button id="saveAttendanceButton" type="button" class="primary-button">Save Attendance</button>
+                  </div>
+                  <div class="attendance-table-scroll">
+                    <table class="attendance-table">
+                      <thead><tr><th>No.</th><th>Member ID</th><th>Full Name</th><th>Attendance Status</th><th>Arrival Time</th><th>Remarks</th><th>Actions</th></tr></thead>
+                      <tbody id="attendanceMemberRows"></tbody>
+                    </table>
+                  </div>
+                  <nav id="attendanceMemberPagination" class="attendance-pagination" aria-label="Member attendance pages"></nav>
+                </article>
+              </section>
+              </section>
+              <section id="attendanceGuestsPanel" class="attendance-view hidden" role="tabpanel" aria-labelledby="attendanceGuestsTab" data-attendance-panel="guests" aria-hidden="true">
+              <section class="attendance-register-single">
+                <article class="chairman-attendance-panel">
+                  <header class="attendance-panel-heading attendance-panel-heading-row"><div><span aria-hidden="true">♙</span><h4>Guest Attendance Register</h4></div><button id="addAttendanceGuestButton" type="button" class="secondary-button">＋ Add Guest</button></header>
+                  <div class="attendance-table-scroll">
+                    <table class="attendance-table guest-attendance-table">
+                      <thead>                      <tr><th>No.</th><th>Guest Name</th><th>Phone</th><th>Invited By</th><th>First Visit</th><th>Status</th><th>Member Recognition</th><th>Remarks</th><th>Actions</th></tr></thead>
+                      <tbody id="attendanceGuestRows"></tbody>
+                    </table>
+                  </div>
+                  <p id="attendanceGuestCountLabel" class="attendance-table-footer">No guests recorded.</p>
+                </article>
+              </section>
+              </section>
+
+              <section id="attendanceRollCallPanel" class="attendance-view hidden" role="tabpanel" aria-labelledby="attendanceRollCallTab" data-attendance-panel="roll-call" aria-hidden="true">
+                <header class="roll-call-heading">
+                  <div><p class="eyebrow">SHABBAT ROLL CALL</p><h4>Shabbat Attendance &amp; Member Contacts</h4><p id="rollCallScope">Assigned congregation is unavailable.</p></div>
+                  <div class="roll-call-session-meta"><strong id="rollCallDate">No session date</strong><span id="rollCallStatus">No session open</span></div>
+                </header>
+                <p id="rollCallDataNotice" class="attendance-test-notice" role="status">Attendance changes require an open session and are saved according to the available data connection.</p>
+                <section class="roll-call-stats" aria-label="Roll call summary">
+                  <article><span>Members Present</span><strong id="rollCallProvisionalCount">0</strong></article>
+                  <article><span>Members Absent</span><strong id="rollCallAbsentCount">0</strong></article>
+                  <article><span>Under Review</span><strong id="rollCallReviewCount">0</strong></article>
+                  <article><span>Total Members</span><strong id="rollCallTotalCount">0</strong></article>
+                </section>
+                <div class="roll-call-workspace">
+                  <section class="roll-call-roster" aria-label="Member roll call">
+                    <label class="roll-call-search" for="rollCallSearch">Search members
+                      <input id="rollCallSearch" type="search" placeholder="Search name, phone or Membership ID">
+                    </label>
+                    <div class="roll-call-filters" role="group" aria-label="Filter members">
+                      <button type="button" class="roll-call-filter is-active" data-roll-call-filter="all" aria-pressed="true">All Members <span id="rollCallFilterAll">0</span></button>
+                      <button type="button" class="roll-call-filter" data-roll-call-filter="Present" aria-pressed="false">Present <span id="rollCallFilterPresent">0</span></button>
+                      <button type="button" class="roll-call-filter" data-roll-call-filter="Absent" aria-pressed="false">Absent <span id="rollCallFilterAbsent">0</span></button>
+                      <button type="button" class="roll-call-filter" data-roll-call-filter="Under Review" aria-pressed="false">Under Review <span id="rollCallFilterReview">0</span></button>
+                    </div>
+                    <div id="rollCallMemberList" class="roll-call-member-list" role="list" aria-live="polite"></div>
+                  </section>
+                  <aside id="rollCallMemberDetails" class="roll-call-details" aria-label="Selected member details">
+                    <header><h4>Member Details</h4><button id="rollCallCloseDetails" type="button" aria-label="Close member details">×</button></header>
+                    <div id="rollCallDetailsContent" class="roll-call-details-content"></div>
+                  </aside>
+                </div>
+                <footer class="roll-call-footer"><span>Tap the green tick to mark Absent; tap again to restore Present.</span><span>Disagreements can be raised from a member’s details.</span></footer>
+              </section>
+
+              <section id="attendanceInsightsPanel" class="attendance-view hidden" role="tabpanel" aria-labelledby="attendanceInsightsTab" data-attendance-panel="insights" aria-hidden="true">
+              <section class="chairman-attendance-lower">
+                <article class="chairman-attendance-panel">
+                  <header class="attendance-panel-heading"><span aria-hidden="true">▥</span><h4>Attendance Analytics</h4></header>
+                  <div class="attendance-analytics-summary">
+                    <p>Highest session: <strong id="attendanceHighestSession">—</strong></p><p>Lowest session: <strong id="attendanceLowestSession">—</strong></p><p>Monthly average: <strong id="attendanceMonthlyAverage">—</strong></p>
+                  </div>
+                  <div id="attendanceAnalyticsChart" class="attendance-analytics-chart" role="img" aria-label="Attendance trends for previous Shabbat sessions"></div>
+                </article>
+                <article class="chairman-attendance-panel">
+                  <header class="attendance-panel-heading"><span aria-hidden="true">▤</span><h4>Quick Reports</h4></header>
+                  <div class="attendance-quick-reports">
+                    <div class="attendance-report-filter-grid">
+                      <label for="attendanceQuickReportSelect">Report emphasis
+                        <select id="attendanceQuickReportSelect">
+                          <option value="daily">Daily Attendance</option>
+                          <option value="monthly">Monthly Attendance</option>
+                          <option value="annual">Annual Attendance</option>
+                          <option value="guests">Guest Attendance</option>
+                          <option value="member-history">Individual Member History</option>
+                          <option value="absentees">Absentee Report</option>
+                          <option value="comparison">Session Comparison</option>
+                          <option value="congregation">Congregation Summary</option>
+                        </select>
+                      </label>
+                      <label for="attendanceReportPeriod">Reporting period
+                        <select id="attendanceReportPeriod">
+                          <option value="session">Specific Shabbat Session</option>
+                          <option value="month">Specific Month</option>
+                          <option value="year">Specific Year</option>
+                          <option value="custom">Custom Date Range</option>
+                          <option value="all" selected>All Recorded Data</option>
+                        </select>
+                      </label>
+                      <label id="attendanceReportSessionControl" class="hidden" for="attendanceReportSessionSelect">Shabbat session
+                        <select id="attendanceReportSessionSelect"></select>
+                      </label>
+                      <label id="attendanceReportMonthControl" class="hidden" for="attendanceReportMonth">Reporting month
+                        <input id="attendanceReportMonth" type="month">
+                      </label>
+                      <label id="attendanceReportYearControl" class="hidden" for="attendanceReportYear">Reporting year
+                        <input id="attendanceReportYear" type="number" min="1000" max="9999" step="1">
+                      </label>
+                      <label for="attendanceReportSessionStatus">Session status
+                        <select id="attendanceReportSessionStatus">
+                          <option value="all">All statuses</option>
+                          <option value="Submitted">Submitted</option>
+                          <option value="Completed">Completed</option>
+                          <option value="Open">Open</option>
+                        </select>
+                      </label>
+                      <label id="attendanceReportCustomDates" class="attendance-report-custom-dates hidden" for="attendanceReportStartDate">Date range
+                        <span><input id="attendanceReportStartDate" type="date" aria-label="Start date"><input id="attendanceReportEndDate" type="date" aria-label="End date"></span>
+                      </label>
+                    </div>
+                    <div class="attendance-report-actions">
+                      <button id="viewAttendanceQuickReportButton" type="button" class="secondary-button">Generate Report</button>
+                      <button id="exportAttendanceReportButton" type="button" class="attendance-export-button">Export Excel (CSV)</button>
+                      <button id="printAttendanceReportButton" type="button" class="attendance-export-button">Print / Save PDF</button>
+                    </div>
+                    <p id="attendanceReportFilterMessage" class="attendance-report-filter-message" role="status">Reports use the existing browser-local member and attendance records only.</p>
+                    <div class="attendance-report-kpis" aria-label="Filtered report summary">
+                      <article><span>Registered Members</span><strong id="attendanceReportRegisteredCount">0</strong></article>
+                      <article><span>New Members</span><strong id="attendanceReportNewMemberCount">0</strong></article>
+                      <article><span>Member Present Instances</span><strong id="attendanceReportPresentCount">0</strong></article>
+                      <article><span>Member Absent Instances</span><strong id="attendanceReportAbsentCount">0</strong></article>
+                      <article><span>Not Accounted For (Instances)</span><strong id="attendanceReportUnaccountedCount">0</strong></article>
+                      <article><span>Guest Records</span><strong id="attendanceReportGuestRecordCount">0</strong></article>
+                      <article><span>Guests Present</span><strong id="attendanceReportGuestCount">0</strong></article>
+                      <article><span>Total Attendance Instances</span><strong id="attendanceReportTotalAttendanceCount">0</strong></article>
+                      <article><span>Confirmed Attendance Rate</span><strong id="attendanceReportAveragePercent">0%</strong></article>
+                    </div>
+                    <div class="attendance-report-charts">
+                      <article>
+                        <h5>Member Attendance Rate</h5>
+                        <div id="attendanceReportTrendChart" class="attendance-report-chart" role="img" aria-label="Confirmed member attendance and absence rates by Shabbat session"></div>
+                      </article>
+                      <article>
+                        <h5>Attendance Instances by Session</h5>
+                        <div id="attendanceReportStatusChart" class="attendance-report-chart" role="img" aria-label="Member and guest attendance counts by Shabbat session"></div>
+                      </article>
+                      <article>
+                        <h5>Membership Growth</h5>
+                        <div id="attendanceReportMembershipChart" class="attendance-report-chart" role="img" aria-label="Member registrations over the reporting period"></div>
+                      </article>
+                    </div>
+                    <div id="attendanceQuickReportResult" class="attendance-report-result" aria-live="polite">Generate a report to show records from the selected period.</div>
+                  </div>
+                </article>
+              </section>
+              </section>
+
+              <dialog id="attendanceGuestDialog" class="attendance-dialog">
+                <form id="attendanceGuestForm" method="dialog">
+                  <h3 id="attendanceGuestDialogTitle">Add Guest</h3>
+                  <p id="attendanceGuestSessionNotice" class="muted" role="status"></p>
+                  <button id="attendanceGuestOpenSessionButton" type="button" class="secondary-button hidden">Open New Shabbat Session</button>
+                  <h4>Personal Information</h4>
+                  <label>Full Name *<input id="attendanceGuestName" required maxlength="120"></label>
+                  <label>Mobile / WhatsApp Number *<input id="attendanceGuestPhone" type="tel" maxlength="40" autocomplete="tel" required></label>
+                  <label>Alternative Contact Number<input id="attendanceGuestAlternativePhone" type="tel" maxlength="40"></label>
+                  <label>Gender<select id="attendanceGuestGender"><option value="">Select gender</option><option value="Male">Male</option><option value="Female">Female</option></select></label>
+                  <h4>Congregation Information</h4>
+                  <label>Home Congregation (automatically identified)<input id="attendanceGuestHomeCongregation" type="text" readonly value="Not identified"></label>
+                  <label>First Time Visiting?<select id="attendanceGuestFirstTime"><option value="yes">Yes</option><option value="no">No</option></select></label>
+                  <label>Registered Member of Another Congregation?<select id="attendanceGuestRegisteredMember"><option value="not-sure">Not Sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+                  <label id="attendanceGuestCongregationNameField" class="hidden">If Yes, Congregation Name (optional)<input id="attendanceGuestCongregationName" type="text" maxlength="120"></label>
+                  <h4>Visit Information</h4>
+                  <small id="attendanceGuestMemberMatch" class="muted" role="status">Automatic member matching uses registered phone numbers in local TEST DATA only. Notifications are not connected in this preview.</small>
+                  <label>Invited By<input id="attendanceGuestInvitedBy" maxlength="120"></label>
+                  <label>Date of Visit<input id="attendanceGuestDateOfVisit" type="date" readonly></label>
+                  <label>Visiting Congregation<input id="attendanceGuestVisitingCongregation" type="text" readonly></label>
+                  <label>Remarks<input id="attendanceGuestRemarks" maxlength="250"></label>
+                  <h4>Automatically Recorded</h4>
+                  <label>Guest ID<input id="attendanceGuestId" type="text" readonly></label>
+                  <label>Registration Date and Time<input id="attendanceGuestRegisteredAt" type="datetime-local" readonly></label>
+                  <label>Registered By (role)<input id="attendanceGuestRegisteredBy" type="text" readonly></label>
+                  <label>Registered By (user ID)<input id="attendanceGuestRegisteredByUid" type="text" readonly></label>
+                  <label>Shabbat Session ID<input id="attendanceGuestSessionId" type="text" readonly></label>
+                  <label class="hidden">Visiting Congregation ID<input id="attendanceGuestVisitingCongregationId" type="text" readonly></label>
+                  <label class="hidden">Member Match Result<input id="attendanceGuestMatchResult" type="text" readonly></label>
+                  <label class="hidden">Attendance Status<select id="attendanceGuestStatus"><option>Not Marked</option><option>Present</option><option>Absent</option><option>Late</option><option>Excused</option></select></label>
+                  <div class="attendance-dialog-actions"><button id="cancelAttendanceGuestButton" type="button" class="secondary-button">Cancel</button><button id="attendanceGuestSaveButton" type="submit" class="primary-button">Save Guest</button></div>
+                </form>
+              </dialog>
+              <dialog id="attendanceHistoryDialog" class="attendance-dialog attendance-history-dialog">
+                <form method="dialog"><h3 id="attendanceHistoryDialogTitle">Attendance History</h3><div id="attendanceHistoryDialogContent"></div><button class="secondary-button" type="submit">Close</button></form>
+              </dialog>
+              <dialog id="attendanceSessionsDialog" class="attendance-dialog attendance-history-dialog">
+                <form method="dialog"><h3>Previous Shabbat Sessions</h3><div id="attendanceSessionsDialogContent"></div><button class="secondary-button" type="submit">Close</button></form>
+              </dialog>
+              <dialog id="attendanceOverviewDetailDialog" class="attendance-dialog attendance-history-dialog">
+                <form method="dialog">
+                  <h3 id="attendanceOverviewDetailTitle">Attendance details</h3>
+                  <p id="attendanceOverviewDetailDescription" class="muted"></p>
+                  <label id="attendanceOverviewSessionField" class="attendance-overview-session-field" for="attendanceOverviewSessionSelect">Shabbat date
+                    <select id="attendanceOverviewSessionSelect"></select>
+                  </label>
+                  <div id="attendanceOverviewDetailContent" class="attendance-overview-detail-content"></div>
+                  <button class="secondary-button" type="submit">Close</button>
+                </form>
+              </dialog>
+            </div>
+          </div>
+          </div>
         </section>
         <section id="screen-visitors" class="dashboard-screen hidden">
           <div class="section-heading"><div><h3>Visitors</h3><p class="muted">Visitor and guest information.</p></div></div>
           <div class="empty-state"><strong>Visitors module not connected</strong><p>No visitor records are displayed or stored in this stage.</p></div>
         </section>
         <section id="screen-reports" class="dashboard-screen hidden">
-          <div class="section-heading"><div><h3>Reports</h3><p class="muted">National and local summaries.</p></div></div>
-          <div class="empty-state"><strong>Reports module not connected</strong><p>No reports or figures are generated in this stage.</p></div>
+          <div id="presidentReportsView" hidden>
+            <div class="section-heading"><div><h3>National Reports</h3><p class="muted">Reports are calculated from shared browser-local records and the default Governor directory.</p></div></div>
+            <div id="presidentReportsContent" aria-live="polite"></div>
+          </div>
+          <div id="genericReportsFallback">
+            <div class="section-heading"><div><h3>Reports</h3><p class="muted">National and local summaries.</p></div></div>
+            <div class="empty-state"><strong>Reports module not connected</strong><p>No reports or figures are generated in this stage.</p></div>
+          </div>
+          <div id="chairmanReportsView" class="chairman-reports hidden">
+            <header class="chairman-reports-header">
+              <span class="chairman-reports-header-icon" aria-hidden="true">▥</span>
+              <div>
+                <p class="eyebrow">CONGREGATION REPORTS</p>
+                <h3>Congregation Reports</h3>
+                <p id="chairmanReportsScope">Reports are restricted to your assigned congregation. Assignment is unavailable.</p>
+              </div>
+            </header>
+
+            <div class="chairman-report-filters" aria-label="Report filters">
+              <div class="chairman-report-field">
+                <label for="chairmanReportCategory">Report Category</label>
+                <select id="chairmanReportCategory">
+                  <option value="membership-register">Membership Register Report</option>
+                  <option value="new-registrations">New Member Registration Report</option>
+                  <option value="shabbat-attendance">Shabbat Attendance Report</option>
+                  <option value="member-status">Active and Inactive Members Report</option>
+                  <option value="membership-growth">Membership Growth Report</option>
+                  <option value="occupation">Occupation Report</option>
+                </select>
+              </div>
+              <div class="chairman-report-field">
+                <label for="chairmanReportPeriod">Reporting Period</label>
+                <select id="chairmanReportPeriod">
+                  <option value="this-month">This Month</option>
+                  <option value="last-month">Last Month</option>
+                  <option value="this-year" selected>This Year</option>
+                  <option value="last-year">Last Year</option>
+                  <option value="custom">Custom Date Range</option>
+                </select>
+              </div>
+              <div id="chairmanReportCustomDates" class="chairman-report-custom-dates hidden">
+                <div class="chairman-report-field">
+                  <label for="chairmanReportStartDate">Start date</label>
+                  <input id="chairmanReportStartDate" type="date">
+                </div>
+                <div class="chairman-report-field">
+                  <label for="chairmanReportEndDate">End date</label>
+                  <input id="chairmanReportEndDate" type="date">
+                </div>
+              </div>
+              <button id="generateChairmanReportButton" class="primary-button chairman-report-generate" type="button">
+                <span aria-hidden="true">⌕</span> Generate Report
+              </button>
+            </div>
+            <p id="chairmanReportFilterMessage" class="chairman-report-filter-message hidden" role="alert"></p>
+
+            <p id="chairmanReportsDataNotice" class="chairman-report-data-notice" role="status" aria-live="polite">
+              Reports are limited to the verified assigned congregation. Live reporting data is not connected.
+            </p>
+
+            <section class="chairman-stat-grid chairman-report-stat-grid" aria-label="Membership report statistics">
+              <article class="chairman-stat-card chairman-report-stat">
+                <span class="chairman-stat-icon" aria-hidden="true">♧</span>
+                <div><span>Total Members</span><strong id="chairmanReportTotalMembers">—</strong><small>Browser-local member records</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-active chairman-report-stat">
+                <span class="chairman-stat-icon" aria-hidden="true">✓</span>
+                <div><span>Active Members</span><strong id="chairmanReportActiveMembers">—</strong><small>Marked Active in local records</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-inactive chairman-report-stat">
+                <span class="chairman-stat-icon" aria-hidden="true">−</span>
+                <div><span>Inactive Members</span><strong id="chairmanReportInactiveMembers">—</strong><small>Marked Inactive in local records</small></div>
+              </article>
+              <article class="chairman-stat-card chairman-stat-new chairman-report-stat">
+                <span class="chairman-stat-icon" aria-hidden="true">☆</span>
+                <div><span>New Registrations</span><strong id="chairmanReportNewRegistrations">—</strong><small>For the selected report period</small></div>
+              </article>
+            </section>
+
+            <section class="chairman-report-charts" aria-label="Membership charts">
+              <article class="chairman-report-panel">
+                <header class="chairman-report-panel-heading">
+                  <span class="chairman-report-panel-icon" aria-hidden="true">▥</span>
+                  <div><h4>Membership Growth</h4><p id="chairmanGrowthPeriodLabel">This Year</p></div>
+                </header>
+                <div id="chairmanMembershipGrowthChart" class="chairman-report-chart-empty" role="img" aria-label="Membership growth chart unavailable">
+                  <span aria-hidden="true">▥</span>
+                  <strong>No congregation-scoped records to plot</strong>
+                  <p>Growth trends will appear when authorised member registration data is connected.</p>
+                </div>
+              </article>
+              <article class="chairman-report-panel">
+                <header class="chairman-report-panel-heading">
+                  <span class="chairman-report-panel-icon" aria-hidden="true">◉</span>
+                  <div><h4>Member Status Distribution</h4><p>Active and inactive membership</p></div>
+                </header>
+                <div id="chairmanMemberStatusChart" class="chairman-report-chart-empty" role="img" aria-label="Member status chart unavailable">
+                  <span aria-hidden="true">◉</span>
+                  <strong>Distribution unavailable</strong>
+                  <p>Percentages and totals require authorised congregation member data.</p>
+                </div>
+              </article>
+            </section>
+
+            <section class="chairman-report-lower">
+              <article class="chairman-report-panel chairman-available-reports">
+                <header class="chairman-report-panel-heading">
+                  <span class="chairman-report-panel-icon" aria-hidden="true">▤</span>
+                  <div><h4>Available Reports</h4><p>Select a report to view its current status.</p></div>
+                </header>
+                <div class="chairman-report-list">
+                  <div class="chairman-report-list-row"><span aria-hidden="true">♧</span><strong>Membership Register Report</strong><small>Browser-local member records; scope is unverified</small><button type="button" class="secondary-button" data-chairman-report="membership-register">View</button></div>
+                  <div class="chairman-report-list-row"><span aria-hidden="true">＋</span><strong>New Member Registration Report</strong><small>Members registered in the selected period</small><button type="button" class="secondary-button" data-chairman-report="new-registrations">View</button></div>
+                  <div class="chairman-report-list-row"><span aria-hidden="true">✓</span><strong>Shabbat Attendance Report</strong><small>Attendance records and trends</small><button type="button" class="secondary-button" data-chairman-report="shabbat-attendance">View</button></div>
+                  <div class="chairman-report-list-row"><span aria-hidden="true">◉</span><strong>Active and Inactive Members Report</strong><small>Membership status summary</small><button type="button" class="secondary-button" data-chairman-report="member-status">View</button></div>
+                  <div class="chairman-report-list-row"><span aria-hidden="true">▥</span><strong>Membership Growth Report</strong><small>Registration trends over time</small><button type="button" class="secondary-button" data-chairman-report="membership-growth">View</button></div>
+                  <div class="chairman-report-list-row"><span aria-hidden="true">▦</span><strong>Occupation Report</strong><small>Member occupation categories</small><button type="button" class="secondary-button" data-chairman-report="occupation">View</button></div>
+                </div>
+              </article>
+
+              <div class="chairman-report-side">
+                <article class="chairman-report-panel chairman-report-export">
+                  <header class="chairman-report-panel-heading">
+                    <span class="chairman-report-panel-icon" aria-hidden="true">⇩</span>
+                    <div><h4>Export Reports</h4><p id="chairmanReportExportTitle">Membership Register Report</p></div>
+                  </header>
+                  <p class="chairman-report-export-copy">Export the selected browser-local report. Congregation assignments are not verified.</p>
+                  <div class="chairman-report-export-actions">
+                    <button id="chairmanReportPdfButton" type="button" class="chairman-report-export-button chairman-report-pdf">Export to PDF</button>
+                    <button id="chairmanReportExcelButton" type="button" class="chairman-report-export-button chairman-report-excel">Export to Excel (CSV)</button>
+                    <button id="chairmanReportPrintButton" type="button" class="chairman-report-export-button chairman-report-print">Print Report</button>
+                  </div>
+                  <p id="chairmanReportExportMessage" class="chairman-report-export-message" role="status" aria-live="polite">PDF export opens the browser print dialog; choose Save as PDF.</p>
+                </article>
+                <article class="chairman-report-panel chairman-report-result" aria-live="polite">
+                  <header class="chairman-report-panel-heading">
+                    <span class="chairman-report-panel-icon" aria-hidden="true">✓</span>
+                    <div><h4 id="chairmanGeneratedReportTitle">Membership Register Report</h4><p id="chairmanGeneratedReportPeriod">This Year</p></div>
+                  </header>
+                  <p id="chairmanGeneratedReportMessage">Generate a report to view its data status.</p>
+                  <div class="chairman-report-result-table-wrap">
+                    <table class="chairman-report-result-table">
+                      <thead><tr><th scope="col">Report detail</th><th scope="col">Result</th></tr></thead>
+                      <tbody id="chairmanReportResultRows"><tr><td colspan="2">No report has been generated.</td></tr></tbody>
+                    </table>
+                  </div>
+                </article>
+              </div>
+            </section>
+          </div>
         </section>
         <section id="screen-administration" class="dashboard-screen hidden">
           <div id="adminManagementSection" class="dashboard-section hidden">
@@ -319,6 +1216,14 @@
           </div>
         </section>
 
+        <section id="screen-notifications" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Notifications</h3><p class="muted">National matters derived only from existing local records.</p></div></div>
+          <div id="presidentNotificationsContent" aria-live="polite"></div>
+        </section>
+        <section id="screen-president-settings" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Settings</h3><p class="muted">President prototype settings and current development state.</p></div></div>
+          <div id="presidentSettingsContent" aria-live="polite"></div>
+        </section>
         <section id="screen-overseer" class="dashboard-screen hidden">
           <div class="section-heading">
             <div>
@@ -401,6 +1306,23 @@
             <p class="small-note">This role map does not grant access. Enforcing these permissions requires a secure authorization design and database rules; current Firebase rules remain unchanged.</p>
           </section>
         </section>
+        <section id="screen-leadership-team" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Leadership Team</h3><p class="muted">Appointed leadership for the assigned congregation. National appointments are managed separately.</p></div></div>
+          <p id="leadershipTeamNotice" class="small-note" role="status" aria-live="polite">Loading congregation leadership records…</p>
+          <div id="leadershipTeamList" class="leadership-team-grid" aria-live="polite"></div>
+        </section>
+        <section id="screen-settings" class="dashboard-screen hidden">
+          <div class="section-heading"><div><h3>Settings</h3><p class="muted">Dashboard preferences.</p></div></div>
+          <div class="empty-state"><strong>Settings are not connected</strong><p>No preferences are stored or changed in this project stage.</p></div>
+        </section>
+        <section id="screen-governor-module" class="dashboard-screen hidden" aria-live="polite">
+          <div class="governor-module-heading">
+            <div><p class="eyebrow">GOVERNOR AREA WORKSPACE</p><h2 id="governorModuleTitle">Governor Workspace</h2><p id="governorModuleDescription" class="muted"></p></div>
+            <span id="governorModuleScopeLabel" class="live-label">LOCAL DATA ONLY</span>
+          </div>
+          <p id="governorModuleNotice" class="notice governor-scope-notice" role="status" aria-live="polite"></p>
+          <div id="governorModuleContent" class="governor-module-content"></div>
+        </section>
         </section>
       </div>
 
@@ -408,6 +1330,6 @@
       <p class="footer-note">Authorized administrators only • Kenya</p>
     </section>
   </main>
-  <script type="module" src="app.js" onerror="document.getElementById('message').textContent='The application code could not load. Open this project through VS Code Live Server or Firebase Hosting, then refresh.';document.getElementById('message').className='message error';"></script>
+  <script type="module" src="js/app.js?v=20261207-governor-views-r3" onerror="document.getElementById('message').textContent='The application code could not load. Open this project through VS Code Live Server or Firebase Hosting, then refresh.';document.getElementById('message').className='message error';"></script>
 </body>
 </html>

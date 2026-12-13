@@ -1,0 +1,12 @@
+.git/
+.vscode/
+node_modules/
+.env
+.env.*
+*.pem
+*.key
+*service-account*.json
+*serviceAccount*.json
+clean app.js/
+*-report.csv
+*_report.csv
